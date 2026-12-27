@@ -3,6 +3,7 @@ const years = ['All', ...Array.from({length: 9}, (_, i) => 2026 - i)];
 let position = 0;
 let lastCard;
 let widgets;
+let instagramScript;
 
 function photo(item) {
   const box = document.createElement('div');
@@ -74,10 +75,40 @@ function loadWidgets() {
   return widgets;
 }
 
+async function embedInstagram(box, permalink, url) {
+  const quote = document.createElement('blockquote');
+  quote.className = 'instagram-media';
+  quote.dataset.instgrmPermalink = permalink;
+  quote.dataset.instgrmVersion = '14';
+  box.replaceChildren(quote);
+  source(box, url, 'Instagram에서 원문 보기');
+  try {
+    if (!instagramScript) instagramScript = new Promise((resolve, reject) => {
+      const script = document.createElement('script');
+      script.src = 'https://www.instagram.com/embed.js';
+      script.onload = resolve;
+      script.onerror = () => {
+        instagramScript = undefined;
+        script.remove();
+        reject();
+      };
+      document.head.append(script);
+    });
+    await instagramScript;
+    if (quote.isConnected) window.instgrm.Embeds.process();
+  } catch {
+    quote.remove();
+  }
+}
+
 async function embedPost(url) {
   const box = $('#post');
+  const instagram = url.match(/^https?:\/\/(?:(?:www|m)\.)?instagram\.com\/(?:[\w.]+\/)?(p|reel|tv)\/([\w-]+)\/?(?:[?#].*)?$/i);
+  if (instagram) {
+    return embedInstagram(box, 'https://www.instagram.com/' + instagram[1] + '/' + instagram[2] + '/', url);
+  }
   const id = url.match(/^https?:\/\/(?:www\.|mobile\.)?(?:x|twitter)\.com\/(?:[\w]+|i\/web)\/status\/(\d+)/i)?.[1];
-  box.textContent = url ? 'X 주소를 확인해 주세요.' : 'X 게시물 등록 예정';
+  box.textContent = url ? 'X 또는 Instagram 게시물 주소를 확인해 주세요.' : '공식 게시물 등록 예정';
   if (!id) return;
   const mount = document.createElement('div');
   box.replaceChildren(mount);
@@ -131,7 +162,7 @@ function route() {
   $('#type').textContent = item.date.slice(0,4) + ' / ' + item.type;
   $('h3').textContent = item.title;
   $('#date').textContent = [item.date.replaceAll('-', '.'), item.note].filter(Boolean).join(' · ');
-  embedPost(item.x || '');
+  embedPost((item.post ?? item.x ?? '').trim());
   embedVideo(item.youtube || '');
   scrollTo(0,0);
 }
