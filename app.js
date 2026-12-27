@@ -114,7 +114,7 @@ async function embedPost(url) {
   try {
     const api = await loadWidgets();
     if (mount.isConnected) await api.widgets.createTweet(id, mount, {
-      cards: 'hidden', conversation: 'none', theme: 'light', dnt: true
+      conversation: 'none', theme: 'light', dnt: true
     });
   } catch {
     mount.textContent = '원문 링크로 확인해 주세요.';
