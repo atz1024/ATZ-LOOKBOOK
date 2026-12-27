@@ -1,5 +1,10 @@
 const $ = selector => document.querySelector(selector);
 const years = ['All', ...Array.from({length: 9}, (_, i) => 2026 - i)];
+const styles = ['제복', '수트', '캐주얼', '스트릿', '스포티', '테크웨어', '데님', '레더', '한복'];
+const stylePanel = $('#style-panel');
+const styleToggle = $('#style-toggle');
+let currentYear = 'All';
+const appliedStyles = new Set();
 let position = 0;
 let lastCard;
 let widgets;
@@ -19,12 +24,65 @@ function photo(item) {
   return box;
 }
 
-function filter(year) {
+function matchingLooks(selected) {
+  return looks.filter(item =>
+    (currentYear === 'All' || item.date.startsWith(currentYear + '-')) &&
+    (!selected.size || item.tags?.some(tag => selected.has(tag.trim())))
+  );
+}
+
+function togglePanel(open) {
+  stylePanel.hidden = !open;
+  styleToggle.setAttribute('aria-expanded', open);
+  if (!open) styleToggle.focus({preventScroll:true});
+}
+
+for (const style of styles) {
+  const option = document.createElement('button');
+  option.textContent = style;
+  option.onclick = () => {
+    if (appliedStyles.has(style)) appliedStyles.delete(style);
+    else appliedStyles.add(style);
+    filter();
+  };
+  $('#style-options').append(option);
+}
+
+styleToggle.onclick = () => togglePanel(stylePanel.hidden);
+stylePanel.onkeydown = event => {
+  if (event.key === 'Escape') togglePanel(false);
+};
+$('#style-reset').onclick = () => {
+  appliedStyles.clear();
+  filter();
+};
+
+function renderAppliedStyles() {
+  for (const button of $('#style-options').children) {
+    button.setAttribute('aria-pressed', appliedStyles.has(button.textContent));
+  }
+  const count = appliedStyles.size;
+  $('#style-toggle span').textContent = count ? 'Style (' + count + ')' : 'Style';
+  $('#active-styles').replaceChildren(...Array.from(appliedStyles, style => {
+    const chip = document.createElement('button');
+    chip.textContent = style + ' ×';
+    chip.setAttribute('aria-label', style + ' 필터 삭제');
+    chip.onclick = () => {
+      appliedStyles.delete(style);
+      filter();
+      styleToggle.focus({preventScroll:true});
+    };
+    return chip;
+  }));
+}
+
+function filter(year = currentYear) {
+  currentYear = year;
   for (const tab of $('nav').children) {
     tab.setAttribute('aria-pressed', tab.textContent === String(year));
   }
-  const list = looks.filter(item => year === 'All' || item.date.startsWith(year + '-'))
-    .sort((a,b) => b.date.localeCompare(a.date));
+  renderAppliedStyles();
+  const list = matchingLooks(appliedStyles).sort((a,b) => b.date.localeCompare(a.date));
   $('#count').textContent = String(list.length).padStart(2,'0');
   $('main').replaceChildren(...list.map(item => {
     const card = document.createElement('button');
@@ -40,7 +98,11 @@ function filter(year) {
     };
     return card;
   }));
-  if (!list.length) $('main').textContent = '등록된 코디가 없습니다.';
+  if (!list.length) {
+    const message = document.createElement('p');
+    message.textContent = appliedStyles.size ? '선택한 스타일에 맞는 코디가 없습니다.' : '등록된 코디가 없습니다.';
+    $('main').append(message);
+  }
 }
 
 for (const year of years) {
@@ -155,6 +217,18 @@ function embedVideo(box, url, index) {
   box.replaceChildren(frame);
 }
 
+function renderTags(tags) {
+  const labels = Array.isArray(tags) ? tags : [];
+  const items = labels
+    .filter(label => typeof label === 'string' && label.trim())
+    .map(label => {
+      const tag = document.createElement('li');
+      tag.textContent = label.trim();
+      return tag;
+    });
+  $('#style-tags').replaceChildren(...items);
+}
+
 function route() {
   const item = looks.find(row => encodeURIComponent(row.id) === location.hash.slice(1));
   $('#home').hidden = Boolean(item);
@@ -169,7 +243,8 @@ function route() {
   $('#cover').replaceChildren(photo(item));
   $('#type').textContent = item.date.slice(0,4) + ' / ' + item.type;
   $('h3').textContent = item.title;
-  $('#date').textContent = [item.date.replaceAll('-', '.'), item.note].filter(Boolean).join(' · ');
+  $('#date').textContent = item.date.replaceAll('-', '.');
+  renderTags(item.tags);
   embedPost((item.post ?? item.x ?? '').trim());
   embedVideos(item.youtube);
   scrollTo(0,0);

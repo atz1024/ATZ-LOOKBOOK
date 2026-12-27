@@ -17,7 +17,23 @@
       ATEEZ Style Archive
     </header>
     <nav aria-label="연도"></nav>
-    <div class="row"><span aria-live="polite" aria-atomic="true"><b id="count"></b> LOOKS</span></div>
+    <div class="row">
+      <span aria-live="polite" aria-atomic="true"><b id="count"></b> LOOKS</span>
+      <button id="style-toggle" aria-expanded="false" aria-controls="style-panel">
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true">
+          <path d="M1 3h6m4 0h8M1 10h10m4 0h4M1 17h4m4 0h10M9 1v4m4 3v4m-6 3v4"/>
+        </svg>
+        <span>Style</span>
+      </button>
+    </div>
+    <section id="style-panel" aria-label="스타일 필터" hidden>
+      <div class="style-heading">
+        <b>STYLE</b>
+        <button id="style-reset">Reset</button>
+      </div>
+      <div id="style-options"></div>
+    </section>
+    <div id="active-styles"></div>
     <main></main>
     <footer>ATEEZ LOOKBOOK</footer>
   </section>
@@ -28,6 +44,7 @@
     <div id="type"></div>
     <h3></h3>
     <p id="date"></p>
+    <ul id="style-tags" aria-label="의상 스타일"></ul>
     <h4>OFFICIAL POST</h4>
     <div id="post"></div>
     <section id="on-stage" hidden>
