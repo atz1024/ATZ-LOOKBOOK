@@ -4,7 +4,7 @@
 }
 
 body {
-  background:#fff;
+  background:#F2F3F5;
   color:#222;
   font:400 14px "Noto Sans KR", Arial, sans-serif;
   max-width:1024px;
@@ -35,7 +35,6 @@ nav {
   position:sticky;
   top:0;
   overflow:auto;
-  background:#fff;
   border-block:1px solid #ddd;
   scrollbar-width:none;
   gap:10px;
