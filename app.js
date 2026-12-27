@@ -25,7 +25,7 @@ function filter(year) {
   }
   const list = looks.filter(item => year === 'All' || item.date.startsWith(year + '-'))
     .sort((a,b) => b.date.localeCompare(a.date));
-  $('#count').textContent = String(list.length).padStart(2,'0') + ' LOOKS';
+  $('#count').textContent = String(list.length).padStart(2,'0');
   $('main').replaceChildren(...list.map(item => {
     const card = document.createElement('button');
     const title = document.createElement('strong');
