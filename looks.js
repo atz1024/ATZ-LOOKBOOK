@@ -168,7 +168,7 @@ const looks = [
     title: "쇼! 음악중심 - Drip",
     type: "MUSIC SHOW",
     date: "2026-10-31",
-    styles: ["스트릿","캐주얼"],
+    styles: ["스포티","스트릿"],
     photo: "images/261031-1.jpg",
     post: "https://x.com/ATEEZofficial/status/2116440036153688246?I9=wzholqnAkM7XLZoJgDM&s=20",
     youtube: "https://youtu.be/SN5tdVtehno?si=S5A9zkw0wgaRyvf8"
