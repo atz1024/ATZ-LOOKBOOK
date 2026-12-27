@@ -81,7 +81,6 @@ async function embedInstagram(box, permalink, url) {
   quote.dataset.instgrmPermalink = permalink;
   quote.dataset.instgrmVersion = '14';
   box.replaceChildren(quote);
-  source(box, url, 'Instagram에서 원문 보기');
   try {
     if (!instagramScript) instagramScript = new Promise((resolve, reject) => {
       const script = document.createElement('script');
@@ -112,7 +111,6 @@ async function embedPost(url) {
   if (!id) return;
   const mount = document.createElement('div');
   box.replaceChildren(mount);
-  source(box, url, 'X에서 원문 보기');
   try {
     const api = await loadWidgets();
     if (mount.isConnected) await api.widgets.createTweet(id, mount, {
@@ -144,7 +142,6 @@ function embedVideo(url) {
   frame.referrerPolicy = 'strict-origin-when-cross-origin';
   frame.src = embed.href;
   box.replaceChildren(frame);
-  source(box, 'https://www.youtube.com/watch?v=' + id, 'YouTube에서 보기');
 }
 
 function route() {
