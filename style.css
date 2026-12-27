@@ -152,6 +152,27 @@ main button {
   text-align:left;
 }
 
+#load-more:not([hidden]) {
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:10px;
+  margin:30px auto 0;
+  min-height:44px;
+  padding:0 32px;
+  border:1px solid #ddd;
+  border-radius:24px;
+}
+
+#load-more::after {
+  content:"";
+  width:7px;
+  height:7px;
+  border:solid currentColor;
+  border-width:0 1.5px 1.5px 0;
+  transform:translateY(-2px) rotate(45deg);
+}
+
 .photo {
   background:linear-gradient(to top right,transparent 49.7%,#ddd 50%,transparent 50.3%),linear-gradient(to bottom right,transparent 49.7%,#ddd 50%,transparent 50.3%),#f3f3f3;
   aspect-ratio:100/65;

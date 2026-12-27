@@ -5,6 +5,9 @@ const stylePanel = $('#style-panel');
 const styleToggle = $('#style-toggle');
 let currentYear = 'All';
 const appliedStyles = new Set();
+const pageSize = 8;
+const gallery = $('#gallery');
+const loadMore = $('#load-more');
 let position = 0;
 let lastCard;
 let widgets;
@@ -24,10 +27,14 @@ function photo(item) {
   return box;
 }
 
+function stylesFor(item) {
+  return item.styles ?? item.tags ?? [];
+}
+
 function matchingLooks(selected) {
   return looks.filter(item =>
     (currentYear === 'All' || item.date.startsWith(currentYear + '-')) &&
-    (!selected.size || item.tags?.some(tag => selected.has(tag.trim())))
+    (!selected.size || stylesFor(item).some(tag => selected.has(tag.trim())))
   );
 }
 
@@ -84,25 +91,35 @@ function filter(year = currentYear) {
   renderAppliedStyles();
   const list = matchingLooks(appliedStyles).sort((a,b) => b.date.localeCompare(a.date));
   $('#count').textContent = String(list.length).padStart(2,'0');
-  $('main').replaceChildren(...list.map(item => {
-    const card = document.createElement('button');
-    const title = document.createElement('strong');
-    const date = document.createElement('small');
-    title.textContent = item.title;
-    date.textContent = item.date.replaceAll('-', '.');
-    card.append(photo(item), title, date);
-    card.onclick = () => {
-      position = scrollY;
-      lastCard = card;
-      location.hash = encodeURIComponent(item.id);
-    };
-    return card;
-  }));
+  gallery.replaceChildren(...list.slice(0, pageSize).map(createCard));
+  loadMore.hidden = list.length <= pageSize;
+  loadMore.onclick = () => {
+    const start = gallery.childElementCount;
+    const cards = list.slice(start, start + pageSize).map(createCard);
+    gallery.append(...cards);
+    loadMore.hidden = gallery.childElementCount >= list.length;
+    cards[0]?.focus({preventScroll:true});
+  };
   if (!list.length) {
     const message = document.createElement('p');
     message.textContent = appliedStyles.size ? '선택한 스타일에 맞는 코디가 없습니다.' : '등록된 코디가 없습니다.';
-    $('main').append(message);
+    gallery.append(message);
   }
+}
+
+function createCard(item) {
+  const card = document.createElement('button');
+  const title = document.createElement('strong');
+  const date = document.createElement('small');
+  title.textContent = item.title;
+  date.textContent = item.date.replaceAll('-', '.');
+  card.append(photo(item), title, date);
+  card.onclick = () => {
+    position = scrollY;
+    lastCard = card;
+    location.hash = encodeURIComponent(item.id);
+  };
+  return card;
 }
 
 for (const year of years) {
@@ -244,7 +261,7 @@ function route() {
   $('#type').textContent = item.date.slice(0,4) + ' / ' + item.type;
   $('h3').textContent = item.title;
   $('#date').textContent = item.date.replaceAll('-', '.');
-  renderTags(item.tags);
+  renderTags(stylesFor(item));
   embedPost((item.post ?? item.x ?? '').trim());
   embedVideos(item.youtube);
   scrollTo(0,0);
