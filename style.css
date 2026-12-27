@@ -1,0 +1,157 @@
+
+* {
+  box-sizing:border-box;
+}
+
+body {
+  background:#fff;
+  color:#222;
+  font:14px Arial,sans-serif;
+  max-width:480px;
+  margin:auto;
+  padding:0 17px 60px;
+}
+
+header {
+  text-align:center;
+  padding:54px 0 46px;
+}
+
+h1 {
+  font-size:clamp(28px,8.6vw,40px);
+  letter-spacing:-.055em;
+  margin:0 0 9px;
+}
+
+nav,.row,footer {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+}
+
+nav {
+  position:sticky;
+  top:0;
+  overflow:auto;
+  background:#fff;
+  border-block:1px solid #ddd;
+  scrollbar-width:none;
+  gap:10px;
+}
+
+button {
+  color:inherit;
+  background:none;
+  border:none;
+  font:inherit;
+  cursor:pointer;
+  padding:0;
+}
+
+nav button {
+  height:52px;
+  min-width:52px;
+  font-size:16px;
+  color:#777;
+}
+
+button[aria-pressed=true] {
+  font-weight:bold;
+  color:#222;
+  box-shadow:inset 0 -2px;
+}
+
+.row {
+  margin:21px 0 15px;
+  font-size:12px;
+}
+
+main {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  align-items:start;
+  gap:25px 13px;
+}
+
+main button {
+  text-align:left;
+}
+
+.photo {
+  background:linear-gradient(to top right,transparent 49.7%,#ddd 50%,transparent 50.3%),linear-gradient(to bottom right,transparent 49.7%,#ddd 50%,transparent 50.3%),#f3f3f3;
+  aspect-ratio:100/65;
+  display:grid;
+  place-items:center;
+  color:#777;
+  font-size:11px;
+}
+
+strong,small {
+  display:block;
+  margin-top:9px;
+}
+
+small,footer,p {
+  color:#666;
+}
+
+small {
+  margin-top:4px;
+}
+
+footer {
+  justify-content:center;
+  margin-top:42px;
+  font-size:12px;
+}
+
+h2 {
+  text-align:center;
+  font-size:18px;
+  padding:21px 0;
+  border-bottom:1px solid #ddd;
+  margin:0 0 17px;
+}
+
+#back {
+  position:absolute;
+  height:62px;
+  width:42px;
+  text-align:left;
+  font-size:25px;
+}
+
+article .photo {
+  aspect-ratio:3/2;
+  margin-bottom:25px;
+}
+
+h3 {
+  font-size:26px;
+  margin:7px 0;
+}
+
+h4 {
+  margin:26px 0 12px;
+  border-top:1px solid #ddd;
+  padding-top:22px;
+  font-size:12px;
+}
+
+.video {
+  background:#eee;
+  aspect-ratio:16/9;
+  display:grid;
+  place-items:center;
+  color:#777;
+}
+
+
+
+.photo img { width:100%; height:100%; object-fit:cover; display:block; }
+main .photo { overflow:hidden; grid-template-rows:100%; }
+main button { min-width:0; }
+article .photo:has(img) { aspect-ratio:auto; }
+article img { height:auto; }
+iframe { display:block; width:100%; aspect-ratio:16/9; min-height:200px; border:0; }
+a { display:inline-block; padding:14px 0; color:#222; }
