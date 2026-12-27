@@ -212,6 +212,16 @@ function embedVideos(value) {
   }));
 }
 
+function videoStartSeconds(url) {
+  const time = url.searchParams.get('t') || url.searchParams.get('start') ||
+    new URLSearchParams(url.hash.slice(1)).get('t');
+  if (!time) return 0;
+  const parts = time.match(/^(?:(\d+)h)?(?:(\d+)m)?(?:(\d+)s?)?$/i);
+  if (!parts) return 0;
+  const seconds = (parts[1] || 0) * 3600 + (parts[2] || 0) * 60 + Number(parts[3] || 0);
+  return Number.isSafeInteger(seconds) ? seconds : 0;
+}
+
 function embedVideo(box, url, index) {
   box.textContent = '유튜브 주소를 확인해 주세요.';
   let parsed;
@@ -226,6 +236,8 @@ function embedVideo(box, url, index) {
   const local = ['localhost', '127.0.0.1', '[::1]'].includes(location.hostname);
   const hostName = local ? 'www.youtube.com' : 'www.youtube-nocookie.com';
   const embed = new URL('https://' + hostName + '/embed/' + id);
+  const start = videoStartSeconds(parsed);
+  if (start) embed.searchParams.set('start', start);
   if (local) embed.searchParams.set('origin', location.origin);
   frame.allowFullscreen = true;
   frame.allow = 'encrypted-media; picture-in-picture';
