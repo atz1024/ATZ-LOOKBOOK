@@ -166,6 +166,7 @@ main .photo { overflow:hidden; grid-template-rows:100%; }
 main button { min-width:0; }
 article .photo:has(img) { aspect-ratio:auto; }
 article img { height:auto; }
+#performance > div + div { margin-top:16px; }
 #performance iframe { display:block; width:100%; aspect-ratio:16/9; min-height:200px; border:0; }
 #post .instagram-media { min-width:0 !important; width:100% !important; margin:0 !important; }
 a { display:inline-block; padding:14px 0; color:#222; }

@@ -121,9 +121,20 @@ async function embedPost(url) {
   }
 }
 
-function embedVideo(url) {
-  const box = $('#performance');
-  box.textContent = url ? '유튜브 주소를 확인해 주세요.' : '영상 등록 예정';
+function embedVideos(value) {
+  const urls = (Array.isArray(value) ? value : [value])
+    .map(url => typeof url === 'string' ? url.trim() : '')
+    .filter(Boolean);
+  $('#on-stage').hidden = urls.length === 0;
+  $('#performance').replaceChildren(...urls.map((url, index) => {
+    const box = document.createElement('div');
+    embedVideo(box, url, index);
+    return box;
+  }));
+}
+
+function embedVideo(box, url, index) {
+  box.textContent = '유튜브 주소를 확인해 주세요.';
   let parsed;
   try { parsed = new URL(url); } catch { return; }
   const host = parsed.hostname.replace(/^(www|m|music)\./, '');
@@ -132,7 +143,7 @@ function embedVideo(url) {
     parsed.searchParams.get('v') || parsed.pathname.match(/^\/(?:live|shorts|embed)\/([^/]+)/)?.[1];
   if (!/^[\w-]{11}$/.test(id || '')) return;
   const frame = document.createElement('iframe');
-  frame.title = '무대 영상';
+  frame.title = '무대 영상 ' + (index + 1);
   const local = ['localhost', '127.0.0.1', '[::1]'].includes(location.hostname);
   const hostName = local ? 'www.youtube.com' : 'www.youtube-nocookie.com';
   const embed = new URL('https://' + hostName + '/embed/' + id);
@@ -160,7 +171,7 @@ function route() {
   $('h3').textContent = item.title;
   $('#date').textContent = [item.date.replaceAll('-', '.'), item.note].filter(Boolean).join(' · ');
   embedPost((item.post ?? item.x ?? '').trim());
-  embedVideo(item.youtube || '');
+  embedVideos(item.youtube);
   scrollTo(0,0);
 }
 history.scrollRestoration = 'manual';
