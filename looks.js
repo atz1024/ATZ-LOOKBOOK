@@ -101,7 +101,7 @@ const looks = [
   },
   {
     id: "20261113-3",
-    title: "고막남친 - BAD, UP",
+    title: "고막남친",
     type: "MUSIC SHOW",
     date: "2026-11-13",
     styles: ["캐주얼", "레더"],
@@ -400,14 +400,58 @@ const looks = [
     youtube: ""
   },
   {
+    id: "20260308-1",
+    title: "'On The Road' Live Clip (@Spotify Live Version)",
+    type: "CONTENTS",
+    date: "2026-03-08",
+    styles: [],
+    colors: [],
+    photo: "images/260308-1.jpg",
+    post: "https://x.com/ATEEZofficial/status/2030591962299113569?9W=TMc1lrWNyRhZoRbzX9g&s=20",
+    youtube: "https://youtu.be/ue8xg0gqVY8?si=L87KUtFgJSshXgUS"
+  },
+  {
+    id: "20260215-2",
+    title: "한터뮤직어워즈 2026",
+    type: "AWARDS",
+    date: "2026-02-15",
+    styles: ["수트"],
+    colors: [],
+    photo: "images/260215-2.jpg",
+    post: "https://x.com/ATEEZofficial/status/2023052375234376147?s=20",
+    youtube: ""
+  },
+  {
+    id: "20260215-1",
+    title: "인기가요 - Adrenaline",
+    type: "MUSIC SHOW",
+    date: "2026-02-15",
+    styles: ["한복"],
+    colors: [],
+    photo: "images/260215-1.jpg",
+    post: "https://x.com/kpop_sbs/status/2022894890833559583?LW=BEAVm2Eb3sMMr7u5u7E&s=20",
+    youtube: "https://youtu.be/NAEGzlsKr3A?si=PQ5n_B3YtgGdz9iy"
+  },
+  {
+    id: "20260214-1",
+    title: "쇼! 음악중심 - Adrenaline",
+    type: "MUSIC SHOW",
+    date: "2026-02-14",
+    styles: ["제복"],
+    colors: [],
+    photo: "images/260214-1.jpg",
+    post: "https://x.com/kpop_sbs/status/2022894890833559583?LW=BEAVm2Eb3sMMr7u5u7E&s=20",
+    youtube: "https://youtu.be/NAEGzlsKr3A?si=PQ5n_B3YtgGdz9iy"
+  },
+  {
     id: "20260206-1",
-    title: "쓰담쓰담 - ",
+    title: "쓰담쓰담",
     type: "MUSIC SHOW",
     date: "2026-02-06",
     styles: [],
     colors: [],
     photo: "images/260206-1.jpg",
     post: "https://x.com/ATEEZofficial/status/2019784431616041123?M5=fssWD8GqhuGLrvxTwHg&s=20",
-    youtube: ""
+    youtube: "https://youtu.be/kY-XsLnKmv8?si=GE4kdSqlKi4ko6JM"
   },
 ];
