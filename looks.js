@@ -377,4 +377,37 @@ const looks = [
     post: "https://x.com/ATEEZofficial/status/2068335801956704340?Yg=QFPu2rbYC07Sx37b9bo&s=20",
     youtube: "https://youtu.be/BlqYMU8mj4s?si=OxHooZg6TDB1xYbn"
   },
+  {
+    id: "20260517-2",
+    title: "ASEA 2026",
+    type: "AWARDS",
+    date: "2026-05-17",
+    styles: [],
+    colors: [],
+    photo: "images/260517-2.jpg",
+    post: "https://www.instagram.com/p/DY1Vo7amCVy/?utm_source=ig_web_copy_link&gwpx=NTc4MTIwNjQ2YQ==",
+    youtube: ""
+  },
+  {
+    id: "20260517-1",
+    title: "ASEA 2026",
+    type: "AWARDS",
+    date: "2026-05-17",
+    styles: ["수트"],
+    colors: [],
+    photo: "images/260517-1.jpg",
+    post: "https://x.com/ATEEZofficial/status/2055994766354169965?LW=ba2xPjfMuC2le4jQrTQ&s=20",
+    youtube: ""
+  },
+  {
+    id: "20260206-1",
+    title: "쓰담쓰담 - ",
+    type: "MUSIC SHOW",
+    date: "2026-02-06",
+    styles: [],
+    colors: [],
+    photo: "images/260206-1.jpg",
+    post: "https://x.com/ATEEZofficial/status/2019784431616041123?M5=fssWD8GqhuGLrvxTwHg&s=20",
+    youtube: ""
+  },
 ];

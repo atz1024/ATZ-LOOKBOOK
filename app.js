@@ -3,6 +3,9 @@ const years = ['All', ...Array.from({length: 9}, (_, i) => 2026 - i)];
 const styles = ['제복', '수트', '캐주얼', '스트릿', '스포티', '테크웨어', '데님', '레더', '한복'];
 const stylePanel = $('#style-panel');
 const styleToggle = $('#style-toggle');
+const sortToggle = $('#sort-toggle');
+const sortOptions = $('#sort-options');
+let sortOrder = 'desc';
 let currentYear = 'All';
 const appliedStyles = new Set();
 const pageSize = 8;
@@ -37,6 +40,38 @@ function matchingLooks(selected) {
     (!selected.size || stylesFor(item).some(tag => selected.has(tag.trim())))
   );
 }
+
+function toggleSort(open) {
+  sortOptions.hidden = !open;
+  sortToggle.setAttribute('aria-expanded', open);
+}
+
+sortToggle.onclick = () => toggleSort(sortOptions.hidden);
+for (const option of sortOptions.children) {
+  option.onclick = () => {
+    toggleSort(false);
+    sortToggle.focus({preventScroll:true});
+    if (sortOrder === option.value) return;
+    sortOrder = option.value;
+    sortToggle.textContent = option.textContent;
+    for (const button of sortOptions.children) {
+      button.setAttribute('aria-pressed', button === option);
+    }
+    filter();
+  };
+}
+
+function closeSortOutside(event) {
+  if (!sortOptions.hidden && !event.target.closest('.date-sort')) toggleSort(false);
+}
+document.addEventListener('click', closeSortOutside);
+document.addEventListener('focusin', closeSortOutside);
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape' && !sortOptions.hidden) {
+    toggleSort(false);
+    sortToggle.focus({preventScroll:true});
+  }
+});
 
 function togglePanel(open) {
   stylePanel.hidden = !open;
@@ -89,7 +124,9 @@ function filter(year = currentYear) {
     tab.setAttribute('aria-pressed', tab.textContent === String(year));
   }
   renderAppliedStyles();
-  const list = matchingLooks(appliedStyles).sort((a,b) => b.date.localeCompare(a.date));
+  const list = matchingLooks(appliedStyles).sort((a,b) =>
+    sortOrder === 'asc' ? a.date.localeCompare(b.date) : b.date.localeCompare(a.date)
+  );
   $('#count').textContent = String(list.length).padStart(2,'0');
   gallery.replaceChildren(...list.slice(0, pageSize).map(createCard));
   loadMore.hidden = list.length <= pageSize;

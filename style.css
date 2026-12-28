@@ -33,6 +33,7 @@ nav,.row,footer {
 
 nav {
   position:sticky;
+  z-index:2;
   top:0;
   overflow:auto;
   background:#F2F3F5;
@@ -69,9 +70,69 @@ nav button[aria-pressed=true] {
   gap:10px;
 }
 
-.sort-label {
+.date-sort {
+  position:relative;
   margin-left:auto;
-  color:#666;
+  font-size:14px;
+  white-space:nowrap;
+}
+
+#sort-toggle {
+  display:flex;
+  align-items:center;
+  gap:8px;
+  min-height:36px;
+  padding:0 5px;
+  color:#555;
+}
+
+#sort-toggle::after {
+  content:"";
+  width:6px;
+  height:6px;
+  border:solid currentColor;
+  border-width:0 1px 1px 0;
+  transform:translateY(-2px) rotate(45deg);
+}
+
+#sort-toggle[aria-expanded=true]::after {
+  transform:translateY(2px) rotate(225deg);
+}
+
+#sort-options {
+  position:absolute;
+  z-index:1;
+  right:0;
+  top:calc(100% + 4px);
+  width:136px;
+  padding:4px;
+  background:white;
+  border:1px solid #ddd;
+  border-radius:14px;
+  box-shadow:0 6px 16px rgb(0 0 0 / 12%);
+}
+
+#sort-options button {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  width:100%;
+  min-height:44px;
+  padding:0 10px;
+  border-radius:10px;
+}
+
+#sort-options button:is(:hover,:focus-visible) {
+  background:#f2f3f5;
+}
+
+#sort-options button[aria-pressed=true]::after {
+  content:"";
+  width:5px;
+  height:10px;
+  border:solid currentColor;
+  border-width:0 1.5px 1.5px 0;
+  transform:rotate(40deg);
 }
 
 #style-toggle {
