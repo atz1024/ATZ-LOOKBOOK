@@ -1,5 +1,5 @@
 const $ = selector => document.querySelector(selector);
-const years = ['All', ...Array.from({length: 9}, (_, i) => 2026 - i)];
+const years = ['All', ...archiveYears.sort((a, b) => b - a)];
 const styles = ['제복', '수트', '캐주얼', '스트릿', '스포티', '테크웨어', '아방가르드', '데님', '레더', '한복'];
 const stylePanel = $('#style-panel');
 const styleToggle = $('#style-toggle');
