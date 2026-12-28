@@ -6,6 +6,7 @@ const looks = [
     type: "STAGE",
     date: "2026-12-25",
     styles: ["수트","제복"],
+    colors: ["#19191B", "#F8F6F0", "#632034"],
     photo: "images/261225-2.jpg",
     post: "https://x.com/ATEEZofficial/status/2136452733121257598?2N=aDFKdyNPHO0saUrg8Zc&s=20", 
     youtube: "https://youtu.be/SNQiqyL6Rew?si=jglNxipueZZr_y2_" 
@@ -13,9 +14,10 @@ const looks = [
   {
     id: "261225-1",
     title: "2026 가요대전",
-    type: "RED CARPET",
+    type: "STAGE",
     date: "2026-12-25",
     styles: ["수트"],
+    colors: ["#FAFAF8"],
     photo: "images/261225-1.jpg",
     post: "https://x.com/ATEEZofficial/status/2136452733121257598?2N=aDFKdyNPHO0saUrg8Zc&s=20", 
     youtube: "https://www.youtube.com/live/muZvPT0U-u8?si=7spHkIlr4QT9-mOx&t=5361" 
@@ -26,6 +28,7 @@ const looks = [
     type: "STAGE",
     date: "2026-12-16",
     styles: ["스트릿","캐주얼"],
+    colors: ["#202022", "#737575", "#60798B"],
     photo: "images/261216-1.jpg",
     post: "https://x.com/ATEEZofficial/status/2133201961734541428?Yg=VEIWkeQsKy54An3quHA&s=20",
     youtube: ""
@@ -36,6 +39,7 @@ const looks = [
     type: "AWARDS",
     date: "2026-12-05",
     styles: ["테크웨어"],
+    colors: ["#1C1C21", "#F7F7F5"],
     photo: "images/261205-2.jpg",
     post: "https://x.com/ATEEZofficial/status/2129242432768557295?AN=oTXdZCu_wcw99usJJh0&s=20",
     youtube: "https://youtu.be/FtsC3abhaKw?si=VGPYK9yB4whp9fp3"
@@ -43,9 +47,10 @@ const looks = [
   {
     id: "261205-1",
     title: "AAA 2026",
-    type: "RED CARPET",
+    type: "AWARDS",
     date: "2026-12-05",
     styles: ["수트"],
+    colors: ["#202022", "#A6A39D", "#F7F7F5"],
     photo: "images/261205-1.jpg",
     post: "https://x.com/ATEEZofficial/status/2129242432768557295?AN=oTXdZCu_wcw99usJJh0&s=20",
     youtube: "https://youtube.com/shorts/FI9v32qKUIw?si=gbbJb9bS-IF0Ff2W"
@@ -56,8 +61,9 @@ const looks = [
     type: "MUSIC SHOW",
     date: "2026-11-15",
     styles: ["테크웨어"],
+    colors: ["#22262D", "#556574"],
     photo: "images/261115-1.jpg",
-    post: "https://x.com/ATEEZofficial/status/2121943804383232283?SJ=8ZbmrAgUXpSAaLZbtW4&s=20",
+    post: "https://x.com/kpop_sbs/status/2121850195344490696?Ow=M5ZoK6aFlgegxxh7eQk&s=20",
     youtube: "https://youtu.be/vvJZldznEPc?si=iUc7-qyfT0fCoB3u"
   },
   {
@@ -66,6 +72,7 @@ const looks = [
     type: "AWARDS",
     date: "2026-11-14",
     styles: ["제복"],
+    colors: ["#19191B", "#681C31", "#D6B461"],
     photo: "images/261114-3.jpg",
     post: "https://x.com/ATEEZofficial/status/2121625197111603425?Ki=d3KqE_XN3TGu3jqQJTs&s=20",
     youtube: "https://youtu.be/BrFOiHPH7mg?si=KFBQhABswdTatxGB"
@@ -73,9 +80,10 @@ const looks = [
   {
     id: "20261114-2",
     title: "2026 MMA",
-    type: "RED CARPET",
+    type: "AWARDS",
     date: "2026-11-14",
     styles: ["수트"],
+    colors: ["#19191B", "#F7F7F5"],
     photo: "images/261114-2.jpg",
     post: "https://x.com/ATEEZofficial/status/2121625197111603425?Ki=d3KqE_XN3TGu3jqQJTs&s=20",
     youtube: "https://youtu.be/FdEeP_TFCBU?si=Q9Xvfg7jNnWbCDyj&t=2220"
@@ -86,6 +94,7 @@ const looks = [
     type: "MUSIC SHOW",
     date: "2026-11-14",
     styles: ["레더"],
+    colors: ["#79232A", "#19191B"],
     photo: "images/261114-1.jpg",
     post: "https://x.com/ATEEZofficial/status/2121625197111603425?Ki=d3KqE_XN3TGu3jqQJTs&s=20",
     youtube: "https://youtu.be/id9Yihm2MoY?si=XLK7juLdX5VuOerS"
@@ -96,6 +105,7 @@ const looks = [
     type: "MUSIC SHOW",
     date: "2026-11-13",
     styles: ["캐주얼", "레더"],
+    colors: ["#19191B", "#F7F7F5"],
     photo: "images/261113-3.jpg",
     post: "https://www.instagram.com/p/DfmHGIUo3Jq/?utm_source=ig_web_button_share_sheet",
     youtube: "https://youtu.be/OqfukDvzJvI?si=DOTJUNe-9G1zYBV6"
@@ -106,6 +116,7 @@ const looks = [
     type: "MUSIC SHOW",
     date: "2026-11-13",
     styles: ["한복"],
+    colors: ["#22252D", "#E4EBED", "#90253C"],
     photo: "images/261113-2.jpg",
     post: "https://x.com/ATEEZofficial/status/2121216515987177939?Ki=MSdq4LH_sEW8aHfMAZk&s=20",
     youtube: "https://youtu.be/i4ocdrfmHsY?si=R3yTzIg_9oAvygp5"
@@ -116,6 +127,7 @@ const looks = [
     type: "MUSIC SHOW",
     date: "2026-11-13",
     styles: ["제복"],
+    colors: ["#19191B"],
     photo: "images/261113-1.jpg",
     post: "https://x.com/ATEEZofficial/status/2121176446517629127?wN=KzpsKFtatLDvkVWl82A&s=20",
     youtube: "https://youtu.be/TdIMd4AU_t4?si=JNK3Pj0EDdKzmnOG"
@@ -126,6 +138,7 @@ const looks = [
     type: "AWARDS",
     date: "2026-11-08",
     styles: ["수트"],
+    colors: ["#222222", "#56565A"],
     photo: "images/261108-2.jpg",
     post: "https://x.com/ATEEZofficial/status/2119437283266810257?I9=3ya3c7ixbkT1dSlc9P4&s=20",
     youtube: "https://youtu.be/vMcqnMdV0hE?si=NI1IwltH6FaYEFM4"
@@ -133,9 +146,10 @@ const looks = [
   {
     id: "20261108-1",
     title: "2026 KGMA",
-    type: "RED CARPET",
+    type: "AWARDS",
     date: "2026-11-08",
     styles: ["수트"],
+    colors: ["#19191B"],
     photo: "images/261108-1.jpg",
     post: "https://x.com/ATEEZofficial/status/2119437283266810257?I9=3ya3c7ixbkT1dSlc9P4&s=20",
     youtube: ""
@@ -145,9 +159,10 @@ const looks = [
     title: "인기가요 - Drip",
     type: "MUSIC SHOW",
     date: "2026-11-01",
-    styles: ["스트릿"],
+    styles: ["스트릿","레더"],
+    colors: ["#242427", "#503B34", "#B79A83"],
     photo: "images/261101-1.jpg",
-    post: "https://x.com/ATEEZofficial/status/2116809971069526476?Ow=Mgqp3rIK340kxTtyLj0&s=20",
+    post: "https://x.com/kpop_sbs/status/2116755718279929993?2A=rBPJKamewKzbI934VzY&s=20",
     youtube: "https://youtu.be/kmmyim553mA?si=SyM21qoFRcmrSWD9"
   },
   {
@@ -156,6 +171,7 @@ const looks = [
     type: "MUSIC SHOW",
     date: "2026-10-31",
     styles: ["제복"],
+    colors: ["#14192B", "#F4F2EA", "#D7C69B"],
     photo: "images/261031-2.jpg",
     post: "https://x.com/ATEEZofficial/status/2116520687041204732?Ob=GrTjfjE1BlCYjgScvUw&s=20",
     youtube: [
@@ -169,6 +185,7 @@ const looks = [
     type: "MUSIC SHOW",
     date: "2026-10-31",
     styles: ["스포티","스트릿"],
+    colors: ["#1C2029", "#F7F7F5"],
     photo: "images/261031-1.jpg",
     post: "https://x.com/ATEEZofficial/status/2116440036153688246?I9=wzholqnAkM7XLZoJgDM&s=20",
     youtube: "https://youtu.be/SN5tdVtehno?si=S5A9zkw0wgaRyvf8"
@@ -179,16 +196,40 @@ const looks = [
     type: "MUSIC SHOW",
     date: "2026-10-30",
     styles: ["레더","스트릿"],
+    colors: ["#19191B"],
     photo: "images/261030-1.jpg",
     post: "https://x.com/ATEEZofficial/status/2116112877853778258?Dk=a9O2YADzuniJ21ucFD4&s=20",
     youtube: "https://youtu.be/xQqRuXfHSi4?si=g8H-hI6Lgo3Wpl0T"
   },
   {
+    id: "20261028-1",
+    title: "The Jennifer Hudson Show - Drip",
+    type: "TV SHOW",
+    date: "2026-10-28",
+    styles: ["스트릿"],
+    colors: ["#222126", "#7D91A3", "#72544C"],
+    photo: "images/261028-1.jpg",
+    post: "https://x.com/ATEEZofficial/status/2115216980852838561?2A=p-3FMZ3ff0HYNI830h4&s=20",
+    youtube: "https://youtu.be/ajvTW5-T7Us?si=4QIL2yTWqIRZZeZ9"
+  },
+  {
+    id: "20261019-1",
+    title: "hello82 · 82WORLD LA",
+    type: "FESTIVAL",
+    date: "2026-10-19",
+    styles: ["레더","수트"],
+    colors: ["#4F3029", "#94705A", "#CDB497"],
+    photo: "images/261019-1.jpg",
+    post: "https://x.com/ATEEZofficial/status/2112087668993737104?I9=xOk9oWcRBi8CWQ4A8ZQ&s=20",
+    youtube: "https://youtu.be/kawZ2ue1ryU?si=m7eZIJwpBtMYunX_"
+  },
+  {
     id: "20260920",
     title: "2026 Asia Top Artist Festival",
-    type: "STAGE",
+    type: "FESTIVAL",
     date: "2026-09-20",
     styles: ["데님","캐주얼"],
+    colors: ["#849ABD", "#FAFAF8"],
     photo: "images/260920-1.jpg",
     post: "https://x.com/ATEEZofficial/status/2101665364749001055?9W=FLuH4DzOhQSCAfVFHDg&s=20",
     youtube: "https://youtu.be/4wVAMm9vFqU?si=DqGIUnd18DqeePDe"
@@ -199,18 +240,141 @@ const looks = [
     type: "AWARDS",
     date: "2026-09-19",
     styles: ["수트"],
+    colors: ["#19191B", "#E9DCC1"],
     photo: "images/260919-1.jpg",
     post: "https://x.com/ATEEZofficial/status/2101318179662528607?wN=wY67qF3dbx4YpLD4F7c&s=20",
     youtube: "https://youtu.be/Oac-l5J5Kcs?si=iiftwlEYLTRnnymU"
   },
   {
+    id: "20260827-2",
+    title: "2026 K-WORLD DREAM AWARDS",
+    type: "AWARDS",
+    date: "2026-08-27",
+    styles: ["아방가르드"],
+    colors: ["#222222", "#555550"],
+    photo: "images/260827-2.jpg",
+    post: "https://x.com/ATEEZofficial/status/2092971967184019473?9W=FJvCvEgTs0Xj46-x6lg&s=20",
+    youtube: "https://youtu.be/1v3Mu6IwkBI?si=sX9sYH2mg5iY1avS"
+  },
+  {
+    id: "20260827-1",
+    title: "2026 K-WORLD DREAM AWARDS",
+    type: "AWARDS",
+    date: "2026-08-27",
+    styles: ["수트"],
+    colors: ["#222222", "#777578", "#F7F7F5"],
+    photo: "images/260827-1.jpg",
+    post: "https://x.com/ATEEZofficial/status/2092971967184019473?9W=FJvCvEgTs0Xj46-x6lg&s=20",
+    youtube: "https://youtu.be/Bt9FN5YW71A?si=HB1jgJXS1cSl2stD"
+  },
+  {
     id: "20260815",
     title: "İSTANBUL FESTİVALİ",
-    type: "STAGE",
+    type: "FESTIVAL",
     date: "2026-08-15",
     styles: ["수트"],
+    colors: ["#19191B", "#393B40"],
     photo: "images/260815-1.jpg",
     post: "https://x.com/ATEEZofficial/status/2088362586693910631?M5=l3YuofsnS2WvJ08Qsxs&s=20",
     youtube: "https://youtu.be/ecsrxNNWEs8?si=ClxVobm0RMVRCTn6"
-  }
+  },
+  {
+    id: "260809-2",
+    title: "2026 가요대전 SUMMER",
+    type: "STAGE",
+    date: "2026-08-09",
+    styles: ["제복","데님"],
+    colors: ["#172137", "#7291B2", "#F7F7F5"],
+    photo: "images/260809-2.jpg",
+    post: "https://x.com/ATEEZofficial/status/2086446803759878509?M5=0AeZCARrNA94LUUsP-M&s=20", 
+    youtube: "https://youtu.be/WK8ybof3bLs?si=xsrn6QE3spGBvtyG" 
+  },
+  {
+    id: "260809-1",
+    title: "2026 가요대전 SUMMER",
+    type: "STAGE",
+    date: "2026-08-09",
+    styles: ["수트"],
+    colors: ["#293B56", "#FAFAF8"],
+    photo: "images/260809-1.jpg",
+    post: "https://x.com/ATEEZofficial/status/2086446803759878509?M5=0AeZCARrNA94LUUsP-M&s=20", 
+    youtube: "https://www.youtube.com/live/MUFDsyfhkp4?si=7qZWEaeX_svNmlNp&t=5485" 
+  },
+  {
+    id: "20260709-1",
+    title: "ROCK IN ROMA",
+    type: "FESTIVAL",
+    date: "2026-07-09",
+    styles: ["스트릿"],
+    colors: ["#19191B", "#71869E", "#722331"],
+    photo: "images/260709-1.jpg",
+    post: "https://x.com/ATEEZofficial/status/2075023422309253168?Ki=ZYwzFkX-30ZJwUe2YNA&s=20",
+    youtube: ""
+  },
+  {
+    id: "20260704-1",
+    title: "쇼! 음악중심 - BAD",
+    type: "MUSIC SHOW",
+    date: "2026-07-04",
+    styles: ["수트"],
+    colors: ["#A78A51", "#222222", "#D9B6AF", "#812D80"],
+    photo: "images/260704-1.jpg",
+    post: "https://x.com/ATEEZofficial/status/2073368027794731053?M5=XA6AHYZPL0aByhGLAH4&s=20",
+    youtube: "https://youtu.be/euuyfLXYwQM?si=42TWQr5i4R8T4_rj"
+  },
+  {
+    id: "20260703-1",
+    title: "뮤직뱅크 - BAD",
+    type: "MUSIC SHOW",
+    date: "2026-07-03",
+    styles: ["수트"],
+    colors: ["#FAFAF8", "#19191B"],
+    photo: "images/260703-1.jpg",
+    post: "https://x.com/ATEEZofficial/status/2073051637011415318?2A=OGZDhebkirttbQEC4F4&s=20",
+    youtube: "https://youtu.be/_xw257pUppg?si=QgFU3WIE1HRJTYbC"
+  },
+  {
+    id: "20260629-1",
+    title: "BST HYDE PARK",
+    type: "FESTIVAL",
+    date: "2026-06-29",
+    styles: ["제복"],
+    colors: ["#FAFAF8"],
+    photo: "images/260629-1.jpg",
+    post: "https://x.com/ATEEZofficial/status/2071360999006011692?SJ=DJ5g8rJKl_P7WeS7ihs&s=20",
+    youtube: "https://youtu.be/YdEEVxPIciE?si=MQ38000Pmz0Q13Hj"
+  },
+  {
+    id: "20260628-1",
+    title: "인기가요 - BAD",
+    type: "MUSIC SHOW",
+    date: "2026-06-28",
+    styles: ["스트릿"],
+    colors: ["#BD1930", "#19191B", "#CFBDA3", "#F7F7F5"],
+    photo: "images/260628-1.jpg",
+    post: "https://x.com/kpop_sbs/status/2071103614052155651?2N=Bg0aI1_70L3XQ_Yjees&s=20",
+    youtube: "https://youtu.be/R9hv2cLYK-w?si=mUP58VZy7T7H2O92"
+  },
+  {
+    id: "20260620-2",
+    title: "2026 서울가요대상",
+    type: "AWARDS",
+    date: "2026-06-20",
+    styles: ["수트"],
+    colors: ["#19191B"],
+    photo: "images/260620-2.jpg",
+    post: "https://x.com/ATEEZofficial/status/2068335801956704340?Yg=QFPu2rbYC07Sx37b9bo&s=20",
+    youtube: "https://youtu.be/hTmn7av8ajU?si=LWmHjNreufut07gh"
+  },
+  {
+    id: "20260620-1",
+    title: "2026 서울가요대상",
+    type: "AWARDS",
+    date: "2026-06-20",
+    styles: ["수트"],
+    colors: ["#19191B", "#F7F7F5"],
+    photo: "images/260620-1.jpg",
+    post: "https://x.com/ATEEZofficial/status/2068335801956704340?Yg=QFPu2rbYC07Sx37b9bo&s=20",
+    youtube: "https://youtu.be/BlqYMU8mj4s?si=OxHooZg6TDB1xYbn"
+  },
 ];

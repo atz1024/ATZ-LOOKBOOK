@@ -112,7 +112,7 @@ function createCard(item) {
   const title = document.createElement('strong');
   const date = document.createElement('small');
   title.textContent = item.title;
-  date.textContent = item.date.replaceAll('-', '.');
+  date.textContent = [item.date.replaceAll('-', '.'), item.type?.trim()].filter(Boolean).join(' · ');
   card.append(photo(item), title, date);
   card.onclick = () => {
     position = scrollY;
@@ -258,6 +258,20 @@ function renderTags(tags) {
   $('#style-tags').replaceChildren(...items);
 }
 
+function renderColors(colors) {
+  const chips = [];
+  for (const value of Array.isArray(colors) ? colors : []) {
+    const color = typeof value === 'string' ? value.trim() : '';
+    if (!/^#(?:[0-9a-f]{3}|[0-9a-f]{6})$/i.test(color)) continue;
+    const chip = document.createElement('li');
+    chip.style.backgroundColor = color;
+    chip.title = color;
+    chip.setAttribute('aria-label', color);
+    chips.push(chip);
+  }
+  $('#color-chips').replaceChildren(...chips);
+}
+
 function route() {
   const item = looks.find(row => encodeURIComponent(row.id) === location.hash.slice(1));
   $('#home').hidden = Boolean(item);
@@ -270,10 +284,11 @@ function route() {
     return;
   }
   $('#cover').replaceChildren(photo(item));
-  $('#type').textContent = item.date.slice(0,4) + ' / ' + item.type;
+  $('#type').textContent = item.type ?? '';
   $('h3').textContent = item.title;
   $('#date').textContent = item.date.replaceAll('-', '.');
   renderTags(stylesFor(item));
+  renderColors(item.colors);
   embedPost((item.post ?? item.x ?? '').trim());
   embedVideos(item.youtube);
   scrollTo(0,0);
