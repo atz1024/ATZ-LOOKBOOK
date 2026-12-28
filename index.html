@@ -23,7 +23,7 @@
   <section id="home">
     <header>
       <h1>ATEEZ<br>LOOKBOOK</h1>
-      ATEEZ Style Archive
+      ATEEZ Stage Style Archive
     </header>
     <nav aria-label="연도"></nav>
     <div class="row">
@@ -39,15 +39,17 @@
         <svg width="15" height="15" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true">
           <path d="M1 3h6m4 0h8M1 10h10m4 0h4M1 17h4m4 0h10M9 1v4m4 3v4m-6 3v4"/>
         </svg>
-        <span>Style</span>
+        <span>Filter</span>
       </button>
     </div>
-    <section id="style-panel" aria-label="스타일 필터" hidden>
+    <section id="style-panel" aria-label="스타일 및 색상 필터" hidden>
       <div class="style-heading">
         <b>STYLE</b>
-        <button id="style-reset">Reset</button>
+        <button id="style-reset">Reset all</button>
       </div>
-      <div id="style-options"></div>
+      <div id="style-options" role="group" aria-label="스타일"></div>
+      <b class="color-heading">COLOR</b>
+      <div id="color-options" role="group" aria-label="의상 색상"></div>
     </section>
     <div id="active-styles"></div>
     <main id="gallery"></main>

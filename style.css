@@ -149,10 +149,9 @@ nav button[aria-pressed=true] {
 
 #style-panel {
   margin-bottom:15px;
-  padding:20px 5px;
+  padding:20px 0;
   border-top:1px solid #CDD0D5;
   border-bottom:1px solid #CDD0D5;
-  border-radius:10px;
 }
 
 .style-heading {
@@ -183,9 +182,56 @@ nav button[aria-pressed=true] {
   padding:0 10px;
 }
 
-#style-options button[aria-pressed=true] {
+#style-options button[aria-pressed=true], #style-toggle[aria-expanded=true] {
   background:#1c1e20;
+  border-color:#1c1e20;
   color:white;
+}
+
+.color-heading {
+  display:block;
+  border-top:1px solid #CDD0D5;
+  margin:26px 0 16px;
+  padding-top:22px;
+}
+
+#color-options {
+  display:grid;
+  grid-template-columns:repeat(7, minmax(0,1fr));
+  row-gap:14px;
+}
+
+@media (max-width:520px) {
+  #color-options {
+    grid-template-columns:repeat(auto-fit, minmax(64px,1fr));
+  }
+}
+
+#color-options button {
+  display:grid;
+  justify-items:center;
+  gap:7px;
+  padding:4px 0;
+  color:#666;
+  font-size:13px;
+}
+
+#color-options button::before {
+  content:"";
+  width:28px;
+  height:28px;
+  border-radius:50%;
+  background:var(--swatch);
+  border:1px solid rgb(0 0 0 / 12%);
+}
+
+#color-options button[aria-pressed=true] {
+  color:#222;
+  font-weight:700;
+}
+
+#color-options button[aria-pressed=true]::before {
+  box-shadow:0 0 0 2px #F2F3F5, 0 0 0 4px #222;
 }
 
 #active-styles:not(:empty) {

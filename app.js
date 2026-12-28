@@ -1,6 +1,12 @@
 const $ = selector => document.querySelector(selector);
 const years = ['All', ...archiveYears.sort((a, b) => b - a)];
 const styles = ['제복', '수트', '캐주얼', '스트릿', '스포티', '테크웨어', '아방가르드', '데님', '레더', '한복'];
+const colorNames = {
+  '#19191B': '블랙', '#414246': '차콜', '#777578': '그레이', '#F7F7F5': '화이트',
+  '#F0E5C9': '아이보리', '#CFBDA3': '베이지', '#AA8B73': '카멜', '#51342D': '브라운',
+  '#656951': '카키', '#243E70': '네이비', '#7291B2': '데님블루', '#B51D32': '레드',
+  '#722331': '버건디', '#D9B6AF': '핑크', '#812D80': '퍼플', '#BCC0C6': '실버', '#D6B461': '골드'
+};
 const stylePanel = $('#style-panel');
 const styleToggle = $('#style-toggle');
 const sortToggle = $('#sort-toggle');
@@ -8,6 +14,7 @@ const sortOptions = $('#sort-options');
 let sortOrder = 'desc';
 let currentYear = 'All';
 const appliedStyles = new Set();
+const appliedColors = new Set();
 const pageSize = 8;
 const gallery = $('#gallery');
 const loadMore = $('#load-more');
@@ -34,10 +41,11 @@ function stylesFor(item) {
   return item.styles ?? item.tags ?? [];
 }
 
-function matchingLooks(selected) {
+function matchingLooks() {
   return looks.filter(item =>
     (currentYear === 'All' || item.date.startsWith(currentYear + '-')) &&
-    (!selected.size || stylesFor(item).some(tag => selected.has(tag.trim())))
+    (!appliedStyles.size || stylesFor(item).some(tag => appliedStyles.has(tag.trim()))) &&
+    (!appliedColors.size || item.colors?.some(color => appliedColors.has(color.trim().toUpperCase())))
   );
 }
 
@@ -79,15 +87,25 @@ function togglePanel(open) {
   if (!open) styleToggle.focus({preventScroll:true});
 }
 
-for (const style of styles) {
+function addFilterOption(container, selected, value, label) {
   const option = document.createElement('button');
-  option.textContent = style;
+  option.textContent = label;
+  option.value = value;
   option.onclick = () => {
-    if (appliedStyles.has(style)) appliedStyles.delete(style);
-    else appliedStyles.add(style);
+    if (selected.has(value)) selected.delete(value);
+    else selected.add(value);
     filter();
   };
-  $('#style-options').append(option);
+  container.append(option);
+  return option;
+}
+
+for (const style of styles) {
+  addFilterOption($('#style-options'), appliedStyles, style, style);
+}
+for (const [hex, name] of Object.entries(colorNames)) {
+  const button = addFilterOption($('#color-options'), appliedColors, hex, name);
+  button.style.setProperty('--swatch', hex);
 }
 
 styleToggle.onclick = () => togglePanel(stylePanel.hidden);
@@ -96,26 +114,26 @@ stylePanel.onkeydown = event => {
 };
 $('#style-reset').onclick = () => {
   appliedStyles.clear();
+  appliedColors.clear();
   filter();
 };
 
-function renderAppliedStyles() {
-  for (const button of $('#style-options').children) {
-    button.setAttribute('aria-pressed', appliedStyles.has(button.textContent));
+function filterChips(container, selected) {
+  for (const button of container.children) {
+    button.setAttribute('aria-pressed', selected.has(button.value));
   }
-  const count = appliedStyles.size;
-  $('#style-toggle span').textContent = count ? 'Style (' + count + ')' : 'Style';
-  $('#active-styles').replaceChildren(...Array.from(appliedStyles, style => {
+  return Array.from(selected, value => {
+    const label = colorNames[value] || value;
     const chip = document.createElement('button');
-    chip.textContent = style + ' ×';
-    chip.setAttribute('aria-label', style + ' 필터 삭제');
+    chip.textContent = label + ' ×';
+    chip.setAttribute('aria-label', label + ' 필터 삭제');
     chip.onclick = () => {
-      appliedStyles.delete(style);
+      selected.delete(value);
       filter();
       styleToggle.focus({preventScroll:true});
     };
     return chip;
-  }));
+  });
 }
 
 function filter(year = currentYear) {
@@ -123,8 +141,13 @@ function filter(year = currentYear) {
   for (const tab of $('nav').children) {
     tab.setAttribute('aria-pressed', tab.textContent === String(year));
   }
-  renderAppliedStyles();
-  const list = matchingLooks(appliedStyles).sort((a,b) =>
+  const count = appliedStyles.size + appliedColors.size;
+  $('#style-toggle span').textContent = count ? 'Filter (' + count + ')' : 'Filter';
+  $('#active-styles').replaceChildren(
+    ...filterChips($('#style-options'), appliedStyles),
+    ...filterChips($('#color-options'), appliedColors)
+  );
+  const list = matchingLooks().sort((a,b) =>
     sortOrder === 'asc' ? a.date.localeCompare(b.date) : b.date.localeCompare(a.date)
   );
   $('#count').textContent = String(list.length).padStart(2,'0');
@@ -139,7 +162,7 @@ function filter(year = currentYear) {
   };
   if (!list.length) {
     const message = document.createElement('p');
-    message.textContent = appliedStyles.size ? '선택한 스타일에 맞는 코디가 없습니다.' : '등록된 코디가 없습니다.';
+    message.textContent = count ? '선택한 조건에 맞는 코디가 없습니다.' : '등록된 코디가 없습니다.';
     gallery.append(message);
   }
 }
@@ -302,8 +325,8 @@ function renderColors(colors) {
     if (!/^#(?:[0-9a-f]{3}|[0-9a-f]{6})$/i.test(color)) continue;
     const chip = document.createElement('li');
     chip.style.backgroundColor = color;
-    chip.title = color;
-    chip.setAttribute('aria-label', color);
+    chip.title = colorNames[color.toUpperCase()] || color;
+    chip.setAttribute('aria-label', chip.title);
     chips.push(chip);
   }
   $('#color-chips').replaceChildren(...chips);
