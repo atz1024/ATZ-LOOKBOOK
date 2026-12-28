@@ -1,6 +1,6 @@
 const $ = selector => document.querySelector(selector);
 const years = ['All', ...archiveYears.sort((a, b) => b - a)];
-const styles = ['제복', '수트', '캐주얼', '스트릿', '스포티', '테크웨어', '아방가르드', '데님', '레더', '한복'];
+const styles = ['제복', '수트', '캐주얼', '스트릿', '스포티', '테크웨어', '아방가르드', '웨스턴', '데님', '레더', '한복'];
 const colorNames = {
   '#19191B': '블랙', '#414246': '차콜', '#777578': '그레이', '#F7F7F5': '화이트',
   '#F0E5C9': '아이보리', '#CFBDA3': '베이지', '#AA8B73': '카멜', '#51342D': '브라운',
@@ -332,6 +332,27 @@ function renderColors(colors) {
   $('#color-chips').replaceChildren(...chips);
 }
 
+function renderSameLooks(item) {
+  const group = item.sameLook?.trim();
+  const matches = group ? looks
+    .filter(row => row.id !== item.id && row.sameLook?.trim() === group)
+    .sort((a, b) => b.date.localeCompare(a.date)) : [];
+  const list = $('#same-cards');
+  $('#same-look').hidden = !matches.length;
+  $('#same-count').textContent = matches.length;
+  list.replaceChildren(...matches.map(row => {
+    const card = document.createElement('a');
+    card.href = '#' + encodeURIComponent(row.id);
+    const title = document.createElement('span');
+    title.textContent = row.title;
+    const date = document.createElement('small');
+    date.textContent = row.date.slice(5).replace('-', '.');
+    card.append(photo(row), title, date);
+    return card;
+  }));
+  list.scrollLeft = 0;
+}
+
 function route() {
   const item = looks.find(row => encodeURIComponent(row.id) === location.hash.slice(1));
   $('#home').hidden = Boolean(item);
@@ -349,17 +370,25 @@ function route() {
   $('#date').textContent = item.date.replaceAll('-', '.');
   renderTags(stylesFor(item));
   renderColors(item.colors);
+  renderSameLooks(item);
   embedPost((item.post ?? item.x ?? '').trim());
   embedVideos(item.youtube);
   scrollTo(0,0);
 }
 history.scrollRestoration = 'manual';
 $('#back').onclick = () => {
-  if (lastCard) history.back();
+  if (lastCard || history.state?.fromLook) history.back();
   else {
     history.replaceState(null, '', location.pathname + location.search);
     route();
   }
+};
+$('#same-cards').onclick = event => {
+  const link = event.target.closest('a');
+  if (!link || event.ctrlKey || event.metaKey || event.altKey || event.shiftKey) return;
+  event.preventDefault();
+  history.pushState({fromLook:true}, '', link.hash);
+  route();
 };
 window.onhashchange = route;
 filter('All');
