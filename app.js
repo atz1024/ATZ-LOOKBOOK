@@ -4,7 +4,7 @@ const styles = ['제복', '수트', '캐주얼', '스트릿', '스포티', '테�
 const colorNames = {
   '#19191B': '블랙', '#414246': '차콜', '#777578': '그레이', '#F7F7F5': '화이트',
   '#F0E5C9': '아이보리', '#CFBDA3': '베이지', '#AA8B73': '카멜', '#51342D': '브라운',
-  '#656951': '카키', '#243E70': '네이비', '#7291B2': '데님블루', '#B51D32': '레드',
+  '#656951': '카키', '#267447': '그린', '#243E70': '네이비', '#2456B8': '블루', '#7291B2': '데님블루', '#B51D32': '레드',
   '#722331': '버건디', '#D9B6AF': '핑크', '#812D80': '퍼플', '#BCC0C6': '실버', '#D6B461': '골드'
 };
 const stylePanel = $('#style-panel');
@@ -239,14 +239,26 @@ async function embedInstagram(box, permalink, url) {
   }
 }
 
-async function embedPost(url) {
+function embedPosts(value) {
   const box = $('#post');
+  const urls = mediaUrls(value);
+  $('#official-post').hidden = urls.length === 0;
+  box.replaceChildren();
+  if (urls.length === 1) return embedPost(box, urls[0]);
+  for (const url of urls) {
+    const mount = document.createElement('div');
+    box.append(mount);
+    embedPost(mount, url);
+  }
+}
+
+async function embedPost(box, url) {
   const instagram = url.match(/^https?:\/\/(?:(?:www|m)\.)?instagram\.com\/(?:[\w.]+\/)?(p|reel|tv)\/([\w-]+)\/?(?:[?#].*)?$/i);
   if (instagram) {
     return embedInstagram(box, 'https://www.instagram.com/' + instagram[1] + '/' + instagram[2] + '/', url);
   }
   const id = url.match(/^https?:\/\/(?:www\.|mobile\.)?(?:x|twitter)\.com\/(?:[\w]+|i\/web)\/status\/(\d+)/i)?.[1];
-  box.textContent = url ? 'X 또는 Instagram 게시물 주소를 확인해 주세요.' : '공식 게시물 등록 예정';
+  box.textContent = 'X 또는 Instagram 게시물 주소를 확인해 주세요.';
   if (!id) return;
   const mount = document.createElement('div');
   box.replaceChildren(mount);
@@ -260,10 +272,14 @@ async function embedPost(url) {
   }
 }
 
-function embedVideos(value) {
-  const urls = (Array.isArray(value) ? value : [value])
+function mediaUrls(value) {
+  return (Array.isArray(value) ? value : [value])
     .map(url => typeof url === 'string' ? url.trim() : '')
     .filter(Boolean);
+}
+
+function embedVideos(value) {
+  const urls = mediaUrls(value);
   $('#on-stage').hidden = urls.length === 0;
   $('#performance').replaceChildren(...urls.map((url, index) => {
     const box = document.createElement('div');
@@ -371,7 +387,7 @@ function route() {
   renderTags(stylesFor(item));
   renderColors(item.colors);
   renderSameLooks(item);
-  embedPost((item.post ?? item.x ?? '').trim());
+  embedPosts(item.post ?? item.x);
   embedVideos(item.youtube);
   scrollTo(0,0);
 }
