@@ -1,6 +1,6 @@
 const $ = selector => document.querySelector(selector);
 const years = ['All', ...archiveYears.sort((a, b) => b - a)];
-const styles = ['제복', '수트', '캐주얼', '스트릿', '스포티', '테크웨어', '아방가르드', '웨스턴', '데님', '레더', '한복'];
+const styles = ['제복', '수트', '캐주얼', '스트릿', '스포티', "모던",  '데님', '레더', '한복', '교복', '테크웨어', '웨스턴', '아방가르드'];
 const colorNames = {
   '#19191B': '블랙', '#414246': '차콜', '#777578': '그레이', '#F7F7F5': '화이트',
   '#F0E5C9': '아이보리', '#CFBDA3': '베이지', '#AA8B73': '카멜', '#51342D': '브라운',
