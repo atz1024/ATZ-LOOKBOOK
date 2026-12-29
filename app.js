@@ -26,7 +26,7 @@ let instagramScript;
 function photo(item) {
   const box = document.createElement('div');
   box.className = 'photo';
-  box.textContent = 'GROUP PHOTO';
+  box.textContent = 'PHOTO';
   if (item.photo) {
     const img = new Image();
     img.alt = item.title + ' 단체 코디';
