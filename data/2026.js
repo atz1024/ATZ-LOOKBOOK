@@ -209,8 +209,8 @@ registerLooks(2026, [
     title: "MUSIC EXPO LIVE 2026 in TAIPEI",
     type: "STAGE",
     photo: "images/2026/261025-1.jpg",
-    styles: ["수트"],
-    colors: ["#19191B"],
+    styles: ["수트", "제복"],
+    colors: ["#19191B", "#414246"],
     post: "https://x.com/ATEEZofficialjp/status/2114364821609300164?9W=D2gxaMyJnnAsuW-IacQ&s=20",
     youtube: "https://www.youtube.com/watch?v=Y81rNnxazCc",
   },
@@ -332,7 +332,7 @@ registerLooks(2026, [
     type: "MUSIC SHOW",
     photo: "images/2026/260807-1.jpg",
     styles: ["스트릿","데님"],
-    colors: ["#7291B2", "#414246", "#777578"],
+    colors: ["#7291B2", "#777578", "#19191B"],
     post: "https://x.com/ATEEZofficialjp/status/2085712987734835206?2A=dwAijL_KgGnuB3-wY4k&s=20",
     youtube: "https://youtu.be/sc4Yug0M9Ks?si=_EUrUedhr4E1UBvP",
   },
@@ -415,7 +415,7 @@ registerLooks(2026, [
   {
     id: "20260719-1",
     sameLook: "voyage-pinstripe",
-    title: "ATINY’S VOYAGE: TINY MYSTERY DAY 3",
+    title: "[ATINY’S VOYAGE: TINY MYSTERY] DAY 3",
     type: "FAN MEETING",
     photo: "images/2026/260719-1.jpg",
     styles: ["수트"],
@@ -426,7 +426,7 @@ registerLooks(2026, [
   {
     id: "20260718-1",
     sameLook: "voyage-black-white",
-    title: "ATINY’S VOYAGE: TINY MYSTERY DAY 2",
+    title: "[ATINY’S VOYAGE: TINY MYSTERY] DAY 2",
     type: "FAN MEETING",
     photo: "images/2026/260718-1.jpg",
     styles: ["수트"],
@@ -437,7 +437,7 @@ registerLooks(2026, [
   {
     id: "20260717-1",
     sameLook: "voyage-pinstripe",
-    title: "ATINY’S VOYAGE: TINY MYSTERY DAY 1",
+    title: "[ATINY’S VOYAGE: TINY MYSTERY] DAY 1",
     type: "FAN MEETING",
     photo: "images/2026/260717-1.jpg",
     styles: ["수트"],
@@ -447,7 +447,7 @@ registerLooks(2026, [
   },
   {
     id: "20260709-1",
-    title: "ROCK IN ROMA",
+    title: "Rock in Roma 2026",
     type: "FESTIVAL",
     photo: "images/2026/260709-1.jpg",
     styles: ["스트릿", "데님"],
@@ -497,7 +497,7 @@ registerLooks(2026, [
   },
   {
     id: "20260620-2",
-    title: "2026 서울가요대상",
+    title: "제35회 서울가요대상",
     type: "AWARDS",
     photo: "images/2026/260620-2.jpg",
     styles: ["수트"],
@@ -507,7 +507,7 @@ registerLooks(2026, [
   },
   {
     id: "20260620-1",
-    title: "2026 서울가요대상",
+    title: "제35회 서울가요대상",
     type: "AWARDS",
     photo: "images/2026/260620-1.jpg",
     styles: ["수트"],
@@ -537,7 +537,7 @@ registerLooks(2026, [
   },
   {
     id: "20260412-1",
-    title: "The Performance 2026 DAY 3",
+    title: "マイナビ presents The Performance DAY 3",
     type: "STAGE",
     photo: "images/2026/260412-1.jpg",
     styles: ["스트릿","스포티"],
@@ -547,7 +547,7 @@ registerLooks(2026, [
   },
   {
     id: "20260411-1",
-    title: "The Performance 2026 DAY 2",
+    title: "マイナビ presents The Performance DAY 2",
     type: "STAGE",
     photo: "images/2026/260411-1.jpg",
     styles: ["제복","데님"],
@@ -709,7 +709,7 @@ registerLooks(2026, [
   },
   {
     id: "20260111-1",
-    title: "골든디스크어워즈",
+    title: "제40회 골든디스크​어워즈",
     type: "AWARDS",
     photo: "images/2026/260111-1.jpg",
     styles: ["수트"],

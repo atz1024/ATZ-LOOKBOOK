@@ -27,7 +27,7 @@ registerLooks(2025, [
     styles: ["제복"],
     colors: ["#F7F7F5", "#BCC0C6"],
     post: "https://x.com/ATEEZofficial/status/2006021957758730627?M5=RWMIpjqNie91e9mssjI&s=20",
-    youtube: "https://www.youtube.com/watch?v=BR75Vo206To",
+    youtube: ["https://www.youtube.com/watch?v=BR75Vo206To","https://youtu.be/ul9MweJ7ObY?si=3ltbTEm7-AUt7R2w"],
   },
   {
     id: "251225-2",
@@ -106,7 +106,7 @@ registerLooks(2025, [
     title: "K*pop Masterz 2025 in Jeddah",
     type: "FESTIVAL",
     photo: "images/2025/251127-1.jpg",
-    styles: ["수트"],
+    styles: ["수트", "레더"],
     colors: ["#51342D", "#19191B", "#AA8B73"],
     post: "https://x.com/ATEEZofficial/status/1994233942166151387?Ob=FnQ6NP67nLcZo7DiG1Y&s=20",
     youtube: "",
@@ -371,6 +371,7 @@ registerLooks(2025, [
   },
   {
     id: "250323",
+    sameLook: "ttlp-black",
     title: "[TOWARDS THE LIGHT : WILL TO POWER] FINALE IN SEOUL DAY 2",
     type: "CONCERT",
     photo: "images/2025/250323-1.jpg",
@@ -381,6 +382,7 @@ registerLooks(2025, [
   },
   {
     id: "250322",
+    sameLook: "ttlp-white",
     title: "[TOWARDS THE LIGHT : WILL TO POWER] FINALE IN SEOUL DAY 1",
     type: "CONCERT",
     photo: "images/2025/250322-1.jpg",

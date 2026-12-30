@@ -242,14 +242,43 @@ async function embedInstagram(box, permalink, url) {
 function embedPosts(value) {
   const box = $('#post');
   const urls = mediaUrls(value);
+  const controls = $('#post-controls');
+  const [prev, count, next] = controls.children;
+  prev.onclick = next.onclick = null;
   $('#official-post').hidden = urls.length === 0;
+  controls.hidden = urls.length < 2;
   box.replaceChildren();
+  if (!urls.length) return;
   if (urls.length === 1) return embedPost(box, urls[0]);
-  for (const url of urls) {
-    const mount = document.createElement('div');
-    box.append(mount);
-    embedPost(mount, url);
+
+  const track = document.createElement('div');
+  track.className = 'post-track';
+  const slides = urls.map(() => document.createElement('div'));
+  track.append(...slides);
+  box.append(track);
+  let current;
+
+  function select(index) {
+    if (index === current || !slides[index]) return;
+    current = index;
+    prev.disabled = index === 0;
+    next.disabled = index === slides.length - 1;
+    count.textContent = (index + 1) + ' / ' + slides.length;
+    slides.forEach((slide, i) => {
+      slide.inert = i !== index;
+      if (Math.abs(i - index) > 1 || slide.childElementCount) return;
+      const mount = document.createElement('div');
+      slide.append(mount);
+      embedPost(mount, urls[i]);
+      // if (/^https?:\/\//i.test(urls[i])) source(slide, urls[i], '원문 보기');
+    });
   }
+  prev.onclick = () => track.scrollBy(-track.clientWidth, 0);
+  next.onclick = () => track.scrollBy(track.clientWidth, 0);
+  track.onscroll = () => {
+    if (track.clientWidth) select(Math.round(track.scrollLeft / track.clientWidth));
+  };
+  select(0);
 }
 
 async function embedPost(box, url) {
@@ -374,7 +403,7 @@ function route() {
   $('#home').hidden = Boolean(item);
   $('article').hidden = !item;
   if (!item) {
-    $('#post').replaceChildren();
+    embedPosts([]);
     $('#performance').replaceChildren();
     lastCard?.focus({preventScroll:true});
     scrollTo(0, position);
