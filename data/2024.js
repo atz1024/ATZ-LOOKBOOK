@@ -66,7 +66,7 @@ registerLooks(2024, [
     photo: "images/2024/241124-1.jpg",
     styles: ["수트", "레더"],
     colors: ["#19191B", "#F7F7F5"],
-    post: "",
+    post: "https://x.com/kpop_sbs/status/1860536319669313965?WB=N25USjymA7IGghiUHS8&s=20",
     youtube: "https://www.youtube.com/watch?v=bz2c9sTGw_g",
   },
   {
@@ -76,12 +76,12 @@ registerLooks(2024, [
     photo: "images/2024/241123-1.png",
     styles: ["수트"],
     colors: ["#19191B", "#F7F7F5", "#F0E5C9"],
-    post: "https://x.com/ATEEZofficial/status/1860310766953595301?SJ=iC1_U9X2lAlUJ2vSr6E&s=20",
+    post: ["https://x.com/ATEEZofficial/status/1860310766953595301?SJ=iC1_U9X2lAlUJ2vSr6E&s=20","https://x.com/ATEEZofficial/status/1860310834171511291?2A=PogJvIyBfAoG-0gnT1M&s=20"],
     youtube: "https://www.youtube.com/watch?v=e5PdCOUVneE",
   },
   {
     id: "20241122-2",
-    title: "레인보우",
+    title: "이영지의 레인보우",
     type: "MUSIC SHOW",
     photo: "images/2024/241122-2.jpg",
     styles: ["모던"],
@@ -116,7 +116,7 @@ registerLooks(2024, [
     photo: "images/2024/241117-1.jpg",
     styles: ["수트"],
     colors: ["#19191B", "#F7F7F5"],
-    post: "https://x.com/ATEEZofficial/status/1858176526438801679",
+    post: ["https://x.com/kpop_sbs/status/1858014704028770783?2N=U-PDm7ji7zffWBVMiNc&s=20","https://x.com/ATEEZofficial/status/1858176526438801679"],
     youtube: "https://www.youtube.com/watch?v=u5cef_JP5zs",
   },
   {
@@ -198,7 +198,7 @@ registerLooks(2024, [
     photo: "images/2024/240818-1.jpg",
     styles: ["스트릿", "데님"],
     colors: ["#19191B", "#7291B2"],
-    post: "https://x.com/ATEEZofficialjp/status/1825170787587776854",
+    post: ["https://x.com/ATEEZofficialjp/status/1825170787587776854","https://x.com/summer_sonic/status/1830531340716196306"],
     youtube: "",
   },
   {
@@ -208,7 +208,7 @@ registerLooks(2024, [
     photo: "images/2024/240817-1.jpg",
     styles: ["스트릿", "캐주얼"],
     colors: ["#19191B", "#F7F7F5", "#CFBDA3"],
-    post: "https://x.com/ATEEZofficialjp/status/1824803427014279607",
+    post: ["https://x.com/ATEEZofficialjp/status/1824803427014279607","https://x.com/summer_sonic/status/1833067898820235462"],
     youtube: "",
   },
   {
