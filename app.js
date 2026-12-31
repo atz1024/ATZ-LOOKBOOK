@@ -4,8 +4,9 @@ const styles = ['제복', '수트', '캐주얼', '스트릿', '스포티', "모�
 const colorNames = {
   '#19191B': '블랙', '#414246': '차콜', '#777578': '그레이', '#F7F7F5': '화이트',
   '#F0E5C9': '아이보리', '#CFBDA3': '베이지', '#AA8B73': '카멜', '#51342D': '브라운',
-  '#656951': '카키', '#267447': '그린', '#243E70': '네이비', '#2456B8': '블루', '#7291B2': '데님블루', '#B51D32': '레드',
-  '#722331': '버건디', '#D9B6AF': '핑크', '#812D80': '퍼플', '#BCC0C6': '실버', '#D6B461': '골드'
+  '#656951': '카키', '#267447': '그린', '#243E70': '네이비', '#2456B8': '블루', '#7291B2': '데님블루', '#B51D32': '레드', '#FF601C' : '오렌지',
+  '#722331': '버건디', '#E9B6D5': '핑크', '#812D80': '퍼플', '#BCC0C6': '실버', '#D6B461': '골드',
+  MULTI: '멀티컬러'
 };
 const stylePanel = $('#style-panel');
 const styleToggle = $('#style-toggle');
@@ -41,11 +42,23 @@ function stylesFor(item) {
   return item.styles ?? item.tags ?? [];
 }
 
+function colorKey(value) {
+  const key = typeof value === 'string' ? value.trim().toUpperCase() : '';
+  return key === colorNames.MULTI ? 'MULTI' : key;
+}
+
+function swatchBackground(key) {
+  if (key === 'MULTI') {
+    return 'linear-gradient(135deg, #ef4444 10%, #ff922b 25%, #ffda44 39%, #44c878 53%, #36bcea 65%, #4961df 78%, #a855e5 91%)';
+  }
+  return /^#(?:[0-9A-F]{3}|[0-9A-F]{6})$/.test(key) ? key : '';
+}
+
 function matchingLooks() {
   return looks.filter(item =>
     (currentYear === 'All' || item.date.startsWith(currentYear + '-')) &&
     (!appliedStyles.size || stylesFor(item).some(tag => appliedStyles.has(tag.trim()))) &&
-    (!appliedColors.size || item.colors?.some(color => appliedColors.has(color.trim().toUpperCase())))
+    (!appliedColors.size || item.colors?.some(color => appliedColors.has(colorKey(color))))
   );
 }
 
@@ -103,9 +116,9 @@ function addFilterOption(container, selected, value, label) {
 for (const style of styles) {
   addFilterOption($('#style-options'), appliedStyles, style, style);
 }
-for (const [hex, name] of Object.entries(colorNames)) {
-  const button = addFilterOption($('#color-options'), appliedColors, hex, name);
-  button.style.setProperty('--swatch', hex);
+for (const [key, name] of Object.entries(colorNames)) {
+  const button = addFilterOption($('#color-options'), appliedColors, key, name);
+  button.style.setProperty('--swatch', swatchBackground(key));
 }
 
 styleToggle.onclick = () => togglePanel(stylePanel.hidden);
@@ -366,11 +379,12 @@ function renderTags(tags) {
 function renderColors(colors) {
   const chips = [];
   for (const value of Array.isArray(colors) ? colors : []) {
-    const color = typeof value === 'string' ? value.trim() : '';
-    if (!/^#(?:[0-9a-f]{3}|[0-9a-f]{6})$/i.test(color)) continue;
+    const key = colorKey(value);
+    const background = swatchBackground(key);
+    if (!background) continue;
     const chip = document.createElement('li');
-    chip.style.backgroundColor = color;
-    chip.title = colorNames[color.toUpperCase()] || color;
+    chip.style.background = background;
+    chip.title = colorNames[key] || key;
     chip.setAttribute('aria-label', chip.title);
     chips.push(chip);
   }

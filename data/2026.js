@@ -1,5 +1,15 @@
 registerLooks(2026, [
   {
+    id: "261231",
+    title: "2026 MBC 가요대제전",
+    type: "STAGE",
+    photo: "images/2026/261231-1.jpg",
+    styles: ["한복"],
+    colors: ["#19191B", "#777578"],
+    post: "https://x.com/ATEEZofficial/status/2138666525888544976?M5=v-d-0aoDojWc2VOzXZg&s=20",
+    youtube: "",
+  },
+  {
     id: "261230",
     title: "2026 뮤직뱅크 글로벌 페스티벌 IN JAPAN",
     type: "STAGE",
@@ -255,7 +265,7 @@ registerLooks(2026, [
   },
   {
     id: "20260919",
-    title: "2026 TMA",
+    title: "2026 더팩트 뮤직 어워즈",
     type: "AWARDS",
     photo: "images/2026/260919-1.jpg",
     styles: ["수트"],
@@ -461,7 +471,7 @@ registerLooks(2026, [
     type: "MUSIC SHOW",
     photo: "images/2026/260704-1.jpg",
     styles: ["수트"],
-    colors: ["#D6B461", "#19191B", "#D9B6AF", "#812D80"],
+    colors: ["multi"],
     post: "https://x.com/ATEEZofficial/status/2073368027794731053?M5=XA6AHYZPL0aByhGLAH4&s=20",
     youtube: "https://youtu.be/euuyfLXYwQM?si=42TWQr5i4R8T4_rj",
   },
