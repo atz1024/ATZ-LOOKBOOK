@@ -526,7 +526,7 @@ registerLooks(2022, [
     title: "뮤직뱅크 - Sector 1",
     type: "MUSIC SHOW",
     photo: "images/2022/220729-1.jpg",
-    styles: ["수트"],
+    styles: ["락시크","모던"],
     colors: ["#19191B", "#AA8B73"],
     post: "https://x.com/ATEEZofficial/status/1553017610052067328",
     youtube: "https://youtu.be/Ux8rwjsohBU?si=Bp4uu_o1iJ6VqrLa",
