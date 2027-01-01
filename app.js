@@ -1,6 +1,6 @@
 const $ = selector => document.querySelector(selector);
 const years = ['All', ...archiveYears.sort((a, b) => b - a)];
-const styles = ['제복', '수트', '캐주얼', '스트릿', '스포티', "모던",  '데님', '레더', '한복', '교복', '테크웨어', '웨스턴', '아방가르드'];
+const styles = ['제복', '수트', '캐주얼', '스트릿', '스포티', "모던",  '데님', '레더', '한복', '교복', '테크웨어', '락시크', '펑크', '웨스턴', '아방가르드'];
 const colorNames = {
   '#19191B': '블랙', '#414246': '차콜', '#777578': '그레이', '#F7F7F5': '화이트',
   '#F0E5C9': '아이보리', '#CFBDA3': '베이지', '#AA8B73': '카멜', '#51342D': '브라운',
@@ -209,6 +209,7 @@ for (const year of years) {
 
 function source(box, url, label) {
   const link = document.createElement('a');
+  link.className = 'post-source';
   link.href = url;
   link.target = '_blank';
   link.rel = 'noopener noreferrer';
@@ -227,7 +228,7 @@ function loadWidgets() {
   return widgets;
 }
 
-async function embedInstagram(box, permalink, url) {
+async function embedInstagram(box, permalink, onFailure) {
   const quote = document.createElement('blockquote');
   quote.className = 'instagram-media';
   quote.dataset.instgrmPermalink = permalink;
@@ -248,7 +249,7 @@ async function embedInstagram(box, permalink, url) {
     await instagramScript;
     if (quote.isConnected) window.instgrm.Embeds.process();
   } catch {
-    quote.remove();
+    onFailure();
   }
 }
 
@@ -280,10 +281,7 @@ function embedPosts(value) {
     slides.forEach((slide, i) => {
       slide.inert = i !== index;
       if (Math.abs(i - index) > 1 || slide.childElementCount) return;
-      const mount = document.createElement('div');
-      slide.append(mount);
-      embedPost(mount, urls[i]);
-      // if (/^https?:\/\//i.test(urls[i])) source(slide, urls[i], '원문 보기');
+      embedPost(slide, urls[i]);
     });
   }
   prev.onclick = () => track.scrollBy(-track.clientWidth, 0);
@@ -296,21 +294,36 @@ function embedPosts(value) {
 
 async function embedPost(box, url) {
   const instagram = url.match(/^https?:\/\/(?:(?:www|m)\.)?instagram\.com\/(?:[\w.]+\/)?(p|reel|tv)\/([\w-]+)\/?(?:[?#].*)?$/i);
-  if (instagram) {
-    return embedInstagram(box, 'https://www.instagram.com/' + instagram[1] + '/' + instagram[2] + '/', url);
-  }
   const id = url.match(/^https?:\/\/(?:www\.|mobile\.)?(?:x|twitter)\.com\/(?:[\w]+|i\/web)\/status\/(\d+)/i)?.[1];
-  box.textContent = 'X 또는 Instagram 게시물 주소를 확인해 주세요.';
-  if (!id) return;
+  if (!instagram && !id) {
+    box.textContent = 'X 또는 Instagram 게시물 주소를 확인해 주세요.';
+    return;
+  }
   const mount = document.createElement('div');
   box.replaceChildren(mount);
+  function showSource() {
+    clearTimeout(timer);
+    if (!mount.isConnected) return;
+    box.replaceChildren();
+    source(box, url, instagram ? 'Instagram에서 원문 보기' : 'X에서 원문 보기');
+  }
+  const timer = setTimeout(() => {
+    if (!instagram || !mount.querySelector('iframe')) showSource();
+  }, 12000);
+  if (instagram) {
+    return embedInstagram(mount, 'https://www.instagram.com/' + instagram[1] + '/' + instagram[2] + '/', showSource);
+  }
   try {
     const api = await loadWidgets();
-    if (mount.isConnected) await api.widgets.createTweet(id, mount, {
+    if (!mount.isConnected) return;
+    const tweet = await api.widgets.createTweet(id, mount, {
       conversation: 'none', theme: 'light', dnt: true
     });
+    if (!tweet || /^not found$/i.test(mount.textContent.trim())) showSource();
   } catch {
-    mount.textContent = '원문 링크로 확인해 주세요.';
+    showSource();
+  } finally {
+    clearTimeout(timer);
   }
 }
 

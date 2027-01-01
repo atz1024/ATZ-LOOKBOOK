@@ -199,7 +199,7 @@ registerLooks(2025, [
     type: "STAGE",
     photo: "images/2025/251010-1.jpg",
     styles: ["제복"],
-    colors: ["#19191B", "#B51D32"],
+    colors: ["#243E70", "#19191B"],
     post: "https://x.com/ATEEZofficial/status/1976578177939153309?wN=u8n6pBw7JHI8pHvgbpc&s=20",
     youtube: [
       "https://youtu.be/23M8YgW0r-k?si=mh_GFu7RxxLKZONh",

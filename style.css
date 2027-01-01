@@ -25,7 +25,7 @@ h1 {
   margin:0 0 9px;
 }
 
-nav,.row,footer {
+nav,.row {
   display:flex;
   align-items:center;
   justify-content:space-between;
@@ -308,11 +308,28 @@ small {
 }
 
 footer {
-  justify-content:center;
   margin-top:40px;
-  padding-top:20px;
+  padding-top:24px;
   border-top:1px solid #ddd;
   font-size:12px;
+  line-height:1.75;
+  text-align:center;
+}
+
+footer strong {
+  margin:0 0 8px;
+  color:#222;
+  font:900 14px "Inter", Arial, sans-serif;
+}
+
+footer p {
+  margin:0;
+  word-break:keep-all;
+  text-wrap:balance;
+}
+
+footer p + p {
+  margin-top:4px;
 }
 
 h2 {
@@ -465,7 +482,16 @@ a { display:inline-block; padding:14px 0; color:#222; }
 
 /* 현재 게시물 높이에 맞춰 다음 섹션을 배치합니다. */
 .post-track > div[inert] { contain:size; }
-.post-track a { font-size:12px; color:#666; }
+#post .post-source {
+  display:block;
+  padding:14px 0;
+  border:1px solid #CDD0D5;
+  border-radius:8px;
+  text-align:center;
+  font-size:14px;
+  color:#222;
+  text-decoration:none;
+}
 
 @media (prefers-reduced-motion:no-preference) {
   .post-track { scroll-behavior:smooth; }
