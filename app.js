@@ -24,13 +24,21 @@ let lastCard;
 let widgets;
 let instagramScript;
 
+function songText(item) {
+  return (item.songs ?? []).map(song => song.trim()).filter(Boolean).join(', ');
+}
+
+function lookLabel(item) {
+  return [item.title, songText(item)].filter(Boolean).join(' - ');
+}
+
 function photo(item) {
   const box = document.createElement('div');
   box.className = 'photo';
   box.textContent = 'PHOTO';
   if (item.photo) {
     const img = new Image();
-    img.alt = item.title + ' 단체 코디';
+    img.alt = lookLabel(item) + ' 단체 코디';
     img.onerror = () => box.textContent = '사진 경로를 확인해 주세요';
     img.src = item.photo;
     box.replaceChildren(img);
@@ -183,10 +191,13 @@ function filter(year = currentYear) {
 function createCard(item) {
   const card = document.createElement('button');
   const title = document.createElement('strong');
+  const songs = document.createElement('span');
   const date = document.createElement('small');
   title.textContent = item.title;
-  date.textContent = [item.date.replaceAll('-', '.'), item.type?.trim()].filter(Boolean).join(' · ');
-  card.append(photo(item), title, date);
+  songs.className = 'songs';
+  songs.textContent = songText(item);
+  date.textContent = item.date.replaceAll('-', '.');
+  card.append(photo(item), title, songs, date);
   card.onclick = () => {
     position = scrollY;
     lastCard = card;
@@ -333,8 +344,8 @@ function mediaUrls(value) {
     .filter(Boolean);
 }
 
-function embedVideos(value) {
-  const urls = mediaUrls(value);
+function embedVideos(item) {
+  const urls = [...new Set([...mediaUrls(item.youtube), ...mediaUrls(item.videos)])];
   $('#on-stage').hidden = urls.length === 0;
   $('#performance').replaceChildren(...urls.map((url, index) => {
     const box = document.createElement('div');
@@ -353,28 +364,72 @@ function videoStartSeconds(url) {
   return Number.isSafeInteger(seconds) ? seconds : 0;
 }
 
-function embedVideo(box, url, index) {
-  box.textContent = '유튜브 주소를 확인해 주세요.';
-  let parsed;
-  try { parsed = new URL(url); } catch { return; }
+function youtubeVideo(parsed) {
   const host = parsed.hostname.replace(/^(www|m|music)\./, '');
   if (!['youtube.com','youtu.be','youtube-nocookie.com'].includes(host)) return;
   const id = host === 'youtu.be' ? parsed.pathname.slice(1) :
     parsed.searchParams.get('v') || parsed.pathname.match(/^\/(?:live|shorts|embed)\/([^/]+)/)?.[1];
   if (!/^[\w-]{11}$/.test(id || '')) return;
-  const frame = document.createElement('iframe');
-  frame.title = '무대 영상 ' + (index + 1);
   const local = ['localhost', '127.0.0.1', '[::1]'].includes(location.hostname);
   const hostName = local ? 'www.youtube.com' : 'www.youtube-nocookie.com';
   const embed = new URL('https://' + hostName + '/embed/' + id);
   const start = videoStartSeconds(parsed);
   if (start) embed.searchParams.set('start', start);
   if (local) embed.searchParams.set('origin', location.origin);
+  const original = new URL('https://www.youtube.com/watch?v=' + id);
+  if (start) original.searchParams.set('t', start + 's');
+  return { platform: 'YouTube', embed, original };
+}
+
+function naverVideo(parsed) {
+  const platform = '네이버 클립';
+  const { hostname, pathname, searchParams } = parsed;
+  if (hostname === 'tv.naver.com' || hostname === 'm.tv.naver.com') {
+    const id = pathname.match(/^\/(?:v|embed)\/(\d+)\/?$/)?.[1];
+    if (!id) return;
+    return {
+      platform,
+      embed: new URL('https://tv.naver.com/embed/' + id),
+      original: new URL('https://tv.naver.com/v/' + id)
+    };
+  }
+  // 단축 주소는 영상 ID를 알 수 없어 원본 링크만 표시합니다.
+  if (hostname === 'naver.me' || hostname === 'me2.do') {
+    return { platform, original: parsed };
+  }
+  if (!['m.naver.com', 'clip.naver.com', 'www.naver.com'].includes(hostname) ||
+      !/^\/shorts(?:\/oembed)?\/?$/.test(pathname)) return;
+  const id = searchParams.get('seedMediaId') || searchParams.get('mediaId');
+  if (!/^[\w-]+$/.test(id || '')) return;
+  const service = searchParams.get('serviceType') || 'CLIP';
+  const type = searchParams.get('mediaType');
+  const embed = new URL('https://m.naver.com/shorts/oembed/');
+  embed.searchParams.set('seedMediaId', id);
+  embed.searchParams.set('serviceType', service);
+  if (type) embed.searchParams.set('mediaType', type);
+  const original = new URL('https://m.naver.com/shorts/' + embed.search);
+  return { platform, embed, original, portrait: type === 'SHORT_FORM' };
+}
+
+function embedVideo(box, url, index) {
+  box.textContent = '유튜브 또는 네이버 클립 영상 주소를 확인해 주세요.';
+  let parsed;
+  try { parsed = new URL(url.replaceAll('&amp;', '&')); } catch { return; }
+  if (!['https:', 'http:'].includes(parsed.protocol) || parsed.username || parsed.password || parsed.port) return;
+  const video = youtubeVideo(parsed) || naverVideo(parsed);
+  if (!video) return;
+  box.replaceChildren();
+  // 외부 플레이어의 재생 제한을 직접 감지할 수 없어 원본 링크를 항상 제공합니다.
+  source(box, video.original.href, video.platform + '에서 원본 영상 보기');
+  if (!video.embed) return;
+  const frame = document.createElement('iframe');
+  frame.title = video.platform + ' 무대 영상 ' + (index + 1);
+  if (video.portrait) frame.className = 'portrait';
   frame.allowFullscreen = true;
-  frame.allow = 'encrypted-media; picture-in-picture';
+  frame.allow = 'encrypted-media; picture-in-picture; web-share';
   frame.referrerPolicy = 'strict-origin-when-cross-origin';
-  frame.src = embed.href;
-  box.replaceChildren(frame);
+  frame.src = video.embed.href;
+  box.prepend(frame);
 }
 
 function renderTags(tags) {
@@ -416,7 +471,7 @@ function renderSameLooks(item) {
     const card = document.createElement('a');
     card.href = '#' + encodeURIComponent(row.id);
     const title = document.createElement('span');
-    title.textContent = row.title;
+    title.textContent = lookLabel(row);
     const date = document.createElement('small');
     date.textContent = row.date.slice(5).replace('-', '.');
     card.append(photo(row), title, date);
@@ -439,12 +494,13 @@ function route() {
   $('#cover').replaceChildren(photo(item));
   $('#type').textContent = item.type ?? '';
   $('h3').textContent = item.title;
+  $('#songs').textContent = songText(item);
   $('#date').textContent = item.date.replaceAll('-', '.');
   renderTags(stylesFor(item));
   renderColors(item.colors);
   renderSameLooks(item);
   embedPosts(item.post ?? item.x);
-  embedVideos(item.youtube);
+  embedVideos(item);
   scrollTo(0,0);
 }
 history.scrollRestoration = 'manual';

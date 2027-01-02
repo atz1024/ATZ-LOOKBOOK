@@ -294,6 +294,24 @@ main strong, #count {
   font-weight:900;
 }
 
+main .songs {
+  display:block;
+  margin-top:4px;
+  font-size:13px;
+  color:#555;
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+}
+
+main .songs:empty, #songs:empty {
+  display:none;
+}
+
+main small, #date {
+  color:#777;
+}
+
 strong,small {
   display:block;
   margin-top:9px;
@@ -369,6 +387,13 @@ h3 {
   margin:7px 0;
 }
 
+#songs {
+  margin:0 0 20px;
+  color:#555;
+  line-height:1.6;
+  overflow-wrap:anywhere;
+}
+
 .outfit-details {
   display:flex;
   align-items:center;
@@ -436,6 +461,15 @@ main button { min-width:0; }
 article img { height:auto; }
 #performance > div + div { margin-top:16px; }
 #performance iframe { display:block; width:100%; aspect-ratio:16/9; min-height:200px; border:0; }
+#performance iframe.portrait { aspect-ratio:9/16; max-width:360px; margin:auto; }
+#performance .post-source {
+  display:block;
+  padding:12px 0;
+  text-align:right;
+  color:#555;
+  font-size:13px;
+  text-decoration:none;
+}
 #post .instagram-media { min-width:0 !important; width:100% !important; margin:0 !important; }
 a { display:inline-block; padding:14px 0; color:#222; }
 

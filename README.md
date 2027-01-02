@@ -9,22 +9,40 @@
   {
     id: "20260101-1",
     title: "행사명",
+    songs: ["작은 것들을 위한 시", "WONDERLAND"],
     type: "STAGE",
     photo: "images/2026/stage.jpg",
     styles: ["수트", "제복"],
     colors: ["#19191B", "#F7F7F5"],
     post: "",
-    youtube: "",
+    videos: [],
   },
 ```
 
 - 날짜는 ID 앞 8자리(YYYYMMDD)에서 가져옵니다. 같은 날에는 뒤에 -1, -2 순으로 구분하세요. 기존 ID는 상세 링크를 유지하기 위해 그대로 둡니다.
+- `title`에는 무대명만 적고 `songs`에는 곡명을 한 곡씩 넣습니다. 예를 들어 `songs: ["WAVE"]`로 작성합니다. 레드카펫처럼 곡명이 필요 없으면 `songs: []`로 두거나 생략하세요.
 - photo는 index.html 기준으로 폴더, 파일명, 대소문자, 확장자를 직접 입력합니다. ID와 파일명은 달라도 됩니다.
-- styles, colors, post, youtube는 생략해도 됩니다. 공식 게시물과 영상은 주소 하나 또는 배열로 입력합니다. 예를 들어 `post: ["주소1", "주소2"],` 또는 `youtube: ["주소1", "주소2"],`로 작성하세요.
+- styles, colors, post, videos는 생략해도 됩니다. 공식 게시물과 영상은 주소 하나 또는 배열로 입력합니다.
 - 연도와 맞지 않는 날짜, 잘못된 날짜나 중복 ID가 있으면 해당 항목을 건너뛰고 브라우저 콘솔에 표시합니다.
 - 새 연도를 추가할 때는 data에 연도 파일을 만들고 registerLooks의 연도를 바꾼 뒤 index.html에서 app.js 앞에 다른 연도와 같은 방식으로 연결하세요.
 
 Live Server로 index.html을 열어 확인하세요. GitHub에 올릴 때는 새 데이터 파일과 사진, 이전 경로에서 삭제된 파일까지 함께 커밋하세요.
+
+## ON STAGE
+
+`videos`에 유튜브, 네이버 클립, 기존 네이버TV 주소를 원하는 순서대로 넣습니다. 아래 예시의 영상 ID는 실제 값으로 바꾸세요.
+
+```js
+videos: [
+  "https://youtu.be/영상ID?t=90",
+  "https://m.naver.com/shorts/?seedMediaId=영상ID&serviceType=CLIP",
+  "https://tv.naver.com/v/영상번호"
+],
+```
+
+- 네이버 클립은 브라우저의 영상 주소(`mediaId` 또는 `seedMediaId` 포함)나 퍼가기 코드의 `src` 주소를 복사하세요. `naver.me` 등 단축 주소는 원본 링크만 표시되므로, 임베드하려면 브라우저에서 열고 이동한 주소를 복사하세요.
+- 기존 `youtube`도 계속 지원합니다. 두 필드를 함께 쓰면 `youtube` 다음에 `videos`가 표시되며, 동일한 주소는 한 번만 표시됩니다. 두 필드가 모두 비어 있으면 ON STAGE가 숨겨집니다.
+- 외부 재생이 제한된 경우 플레이어 아래의 원본 영상 링크를 이용하세요.
 
 ## SAME LOOK
 
